@@ -9,7 +9,7 @@ import {
   Tooltip,
   YAxis,
 } from "recharts";
-import { KrekuTooltip } from "@/components/charts/chart-theme";
+import { CHART_CURSOR, KrekuTooltip } from "@/components/charts/chart-theme";
 import { WidgetShell } from "@/features/dashboard/widget-shell";
 import { CHART_COLORS, METRICS_INTERVAL_MS } from "@/lib/constants";
 import { useSimulatedSeries } from "@/hooks/use-simulated-series";
@@ -29,8 +29,8 @@ const seedHistory = (base: number) =>
   }));
 
 const INITIAL_ASSETS: Asset[] = [
-  { symbol: "BTC", price: 118_400, history: seedHistory(118_400), color: CHART_COLORS.cyan },
-  { symbol: "ETH", price: 4_120, history: seedHistory(4_120), color: CHART_COLORS.purple },
+  { symbol: "BTC", price: 118_400, history: seedHistory(118_400), color: CHART_COLORS.primary },
+  { symbol: "ETH", price: 4_120, history: seedHistory(4_120), color: CHART_COLORS.secondary },
 ];
 
 function stepAsset(asset: Asset): Asset {
@@ -42,7 +42,7 @@ function CryptoWidgetImpl() {
   const assets = useSimulatedSeries(INITIAL_ASSETS, stepAsset, METRICS_INTERVAL_MS);
 
   return (
-    <WidgetShell title="Markets — Crypto">
+    <WidgetShell title="Markets · Crypto" source="simulated">
       <div className="grid h-full grid-cols-2 gap-3">
         {assets.map((asset) => {
           const first = asset.history[0].value;
@@ -55,7 +55,7 @@ function CryptoWidgetImpl() {
                   <span className="h-2 w-2 rounded-full" style={{ background: asset.color }} aria-hidden />
                   {asset.symbol}
                 </span>
-                <span className="font-display text-sm tabular-nums">{formatCurrency(asset.price)}</span>
+                <span className="font-display text-base font-light tracking-tight tabular-nums">{formatCurrency(asset.price)}</span>
                 <span
                   className={cn(
                     "ml-auto flex items-center gap-0.5 font-mono text-[10px] tabular-nums",
@@ -70,13 +70,13 @@ function CryptoWidgetImpl() {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={asset.history}>
                     <YAxis domain={["dataMin", "dataMax"]} hide />
-                    <Tooltip content={KrekuTooltip} cursor={{ stroke: "rgba(255,255,255,0.2)" }} />
+                    <Tooltip content={KrekuTooltip} cursor={CHART_CURSOR} />
                     <Line
                       type="monotone"
                       dataKey="value"
                       name={asset.symbol}
                       stroke={asset.color}
-                      strokeWidth={2}
+                      strokeWidth={1.25}
                       dot={false}
                       isAnimationActive={false}
                     />

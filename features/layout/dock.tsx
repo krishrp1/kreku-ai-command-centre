@@ -61,14 +61,14 @@ function DockIcon({
           aria-label={item.label}
           aria-current={active ? "page" : undefined}
           className={cn(
-            "glass relative flex items-center justify-center rounded-xl text-muted-foreground transition-colors",
-            "hover:text-kreku hover:glow-accent",
-            active && "text-kreku",
+            "relative flex items-center justify-center rounded-[14px] border border-white/[0.07] bg-white/[0.03] text-muted-foreground transition-colors",
+            "hover:border-white/20 hover:bg-white/[0.07] hover:text-paper",
+            active && "border-white/15 bg-[linear-gradient(160deg,rgba(255,255,255,0.14),rgba(255,255,255,0.03))] text-paper",
           )}
         >
-          <Icon className="h-1/2 w-1/2" aria-hidden />
+          <Icon className="h-[42%] w-[42%]" strokeWidth={1.5} aria-hidden />
           {active && (
-            <span className="absolute -bottom-1.5 h-1 w-1 rounded-full bg-kreku" />
+            <span className="absolute -bottom-2 h-1 w-1 rounded-full bg-kreku" />
           )}
         </motion.button>
       </TooltipTrigger>
@@ -95,7 +95,7 @@ export function Dock() {
         aria-label="Dock"
         onMouseMove={(event) => mouseX.set(event.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="glass-strong pointer-events-auto flex items-end gap-2 rounded-2xl p-2 holo-border"
+        className="glass-strong pointer-events-auto flex items-end gap-2 rounded-[22px] p-2 pb-2.5 holo-border"
       >
         {DOCK_ITEMS.map((item) => (
           <DockIcon key={item.id} item={item} mouseX={mouseX} magnify={motionSafe} />

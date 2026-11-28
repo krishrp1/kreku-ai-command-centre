@@ -13,6 +13,7 @@ import {
 } from "recharts";
 import {
   CHART_AXIS_PROPS,
+  CHART_CURSOR,
   CHART_GRID_PROPS,
   KrekuTooltip,
 } from "@/components/charts/chart-theme";
@@ -34,23 +35,24 @@ function NetworkWidgetImpl() {
   );
 
   return (
-    <WidgetShell title="Network MB/s">
+    <WidgetShell title="Network · MB/s" source="simulated">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: -26 }}>
           <CartesianGrid {...CHART_GRID_PROPS} />
           <XAxis dataKey="time" {...CHART_AXIS_PROPS} interval="preserveStartEnd" minTickGap={48} />
           <YAxis {...CHART_AXIS_PROPS} />
-          <Tooltip content={KrekuTooltip} cursor={{ stroke: "rgba(255,255,255,0.2)" }} />
+          <Tooltip content={KrekuTooltip} cursor={CHART_CURSOR} />
           <Legend
-            wrapperStyle={{ fontSize: 10, fontFamily: "var(--font-mono)" }}
+            wrapperStyle={{ fontSize: 9, fontFamily: "var(--font-mono)", letterSpacing: "0.12em", color: "#8a8f95" }}
             iconType="plainline"
+            iconSize={12}
           />
           <Line
             type="monotone"
             dataKey="down"
             name="Down"
-            stroke={CHART_COLORS.cyan}
-            strokeWidth={2}
+            stroke={CHART_COLORS.primary}
+            strokeWidth={1.25}
             dot={false}
             isAnimationActive={false}
           />
@@ -58,8 +60,9 @@ function NetworkWidgetImpl() {
             type="monotone"
             dataKey="up"
             name="Up"
-            stroke={CHART_COLORS.purple}
-            strokeWidth={2}
+            stroke={CHART_COLORS.tertiary}
+            strokeWidth={1.25}
+            strokeDasharray="3 3"
             dot={false}
             isAnimationActive={false}
           />

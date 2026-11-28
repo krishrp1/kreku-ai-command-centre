@@ -10,8 +10,8 @@ function LogsWidgetImpl() {
   const activity = useMetricsStore((s) => s.activity);
 
   return (
-    <WidgetShell title="Live Logs">
-      <ul className="flex h-full flex-col gap-1.5 overflow-y-auto font-mono text-[11px]" aria-live="polite">
+    <WidgetShell title="Event Log" source="simulated">
+      <ul className="flex h-full flex-col gap-1 overflow-y-auto font-mono text-[11px] leading-5" aria-live="polite">
         {activity.length === 0 && (
           <li className="text-muted-foreground">Awaiting events…</li>
         )}
@@ -22,8 +22,8 @@ function LogsWidgetImpl() {
             animate={{ opacity: 1, x: 0 }}
             className="flex gap-2"
           >
-            <span className="shrink-0 text-kreku/60">{formatClock(event.timestamp)}</span>
-            <span className="text-foreground">{event.label}</span>
+            <span className="shrink-0 text-white/30 tabular-nums">{formatClock(event.timestamp)}</span>
+            <span className="shrink-0 text-paper">{event.label}</span>
             <span className="truncate text-muted-foreground">{event.detail}</span>
           </motion.li>
         ))}

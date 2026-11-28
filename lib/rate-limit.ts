@@ -28,6 +28,8 @@ export function createRateLimiter({
   const redisUrl = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
   const redisToken = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 
+  const memoryLimiter = createMemoryLimiter(limit, windowMs, maxTrackedIps);
+
   if (redisUrl && redisToken) {
     const ratelimit = new Ratelimit({
       redis: new Redis({ url: redisUrl, token: redisToken }),
@@ -35,8 +37,14 @@ export function createRateLimiter({
       prefix,
     });
     return async function isRateLimited(ip: string): Promise<boolean> {
-      const { success } = await ratelimit.limit(ip);
-      return !success;
+      try {
+        const { success } = await ratelimit.limit(ip);
+        return !success;
+      } catch (error) {
+        // Redis unreachable or credentials rotated: keep limiting per instance rather than failing the request.
+        console.error(`[rate-limit] Redis check failed for "${prefix}", using the in-memory limiter`, error);
+        return memoryLimiter(ip);
+      }
     };
   }
 
@@ -46,6 +54,11 @@ export function createRateLimiter({
       "Provision Redis (Vercel Marketplace → Upstash) before relying on this in production.",
   );
 
+  return memoryLimiter;
+}
+
+/** Per-instance sliding window; real protection only on a single long-lived server. */
+function createMemoryLimiter(limit: number, windowMs: number, maxTrackedIps: number) {
   const requestLog = new Map<string, number[]>();
   return async function isRateLimited(ip: string): Promise<boolean> {
     const now = Date.now();

@@ -5,6 +5,7 @@ const TONES = {
   warning: "bg-kreku-warning",
   danger: "bg-kreku-danger",
   accent: "bg-kreku",
+  neutral: "bg-silver/60",
 } as const;
 
 export function StatusDot({

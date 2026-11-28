@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <GlassPanel className="max-w-sm p-8 text-center">
-        <p className="font-display text-sm tracking-[0.25em] text-kreku text-glow">
+        <p className="font-display text-sm tracking-[0.25em] text-silver">
           {APP_NAME}
         </p>
         <h1 className="mt-4 font-display text-4xl font-bold">404</h1>

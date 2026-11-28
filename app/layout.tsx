@@ -1,34 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/providers/app-providers";
 
-const spaceGrotesk = Space_Grotesk({
+// One modern sans for UI and numerals, one mono for telemetry and labels.
+const geist = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const orbitron = Orbitron({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
-
-// Space Mono per the "KREKU Command" design system: all telemetry, timestamps,
-// and widget IDs render monospace to reinforce the hardware-engraved feel.
-const spaceMono = Space_Mono({
+const geistMono = Geist_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
   title: "KREKU — AI Command Centre",
   description:
-    "A futuristic AI operating system interface: holographic dashboards, live telemetry, 3D core, and an integrated assistant.",
+    "A personal AI operating system built from liquid glass: a dashboard of telemetry widgets, a 3D core and an integrated assistant.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05060A",
+  themeColor: "#050505",
 };
 
 export default function RootLayout({
@@ -39,7 +32,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${orbitron.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
       data-accent="cyan"
       data-motion="full"
       data-contrast="normal"

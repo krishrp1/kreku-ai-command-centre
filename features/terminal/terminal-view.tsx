@@ -64,9 +64,9 @@ export function TerminalView() {
       onClick={() => inputRef.current?.focus()}
     >
       <div className="mb-2 flex items-center gap-2">
-        <span className="h-2.5 w-2.5 rounded-full bg-kreku-danger/80" aria-hidden />
-        <span className="h-2.5 w-2.5 rounded-full bg-kreku-warning/80" aria-hidden />
-        <span className="h-2.5 w-2.5 rounded-full bg-kreku-success/80" aria-hidden />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/20" aria-hidden />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/15" aria-hidden />
+        <span className="h-2.5 w-2.5 rounded-full bg-white/10" aria-hidden />
         <span className="ml-2 text-[11px] tracking-widest text-muted-foreground">
           kreku@core — /secure/ops
         </span>
@@ -80,7 +80,7 @@ export function TerminalView() {
               entry.kind === "input"
                 ? "text-foreground"
                 : entry.kind === "system"
-                  ? "text-kreku"
+                  ? "text-paper"
                   : "whitespace-pre text-muted-foreground"
             }
           >

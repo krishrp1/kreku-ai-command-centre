@@ -143,7 +143,7 @@ export function CommandPalette() {
             onKeyDown={trapFocus}
           >
             <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
-              <Search className="h-4 w-4 text-kreku" aria-hidden />
+              <Search className="h-4 w-4 text-silver" strokeWidth={1.5} aria-hidden />
               <input
                 ref={inputRef}
                 value={query}
@@ -194,7 +194,7 @@ export function CommandPalette() {
                     className={cn(
                       "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
                       index === selected
-                        ? "bg-kreku/12 text-kreku"
+                        ? "bg-white/[0.07] text-paper"
                         : "text-foreground hover:bg-white/5",
                     )}
                   >
@@ -203,7 +203,7 @@ export function CommandPalette() {
                       {command.hint}
                     </span>
                     {index === selected && (
-                      <CornerDownLeft className="h-3.5 w-3.5 text-kreku" aria-hidden />
+                      <CornerDownLeft className="h-3.5 w-3.5 text-silver" aria-hidden />
                     )}
                   </button>
                 </li>

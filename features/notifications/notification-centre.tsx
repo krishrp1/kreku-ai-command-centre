@@ -62,7 +62,7 @@ export function NotificationCentre() {
               type="button"
               onClick={markAllRead}
               aria-label="Mark all as read"
-              className="relative ml-auto text-muted-foreground transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-kreku"
+              className="relative ml-auto text-muted-foreground transition-colors before:absolute before:-inset-1 before:content-[''] hover:text-paper"
             >
               <CheckCheck className="h-4 w-4" aria-hidden />
             </button>

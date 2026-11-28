@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import { CHART_COLORS } from "@/lib/constants";
 import type { WidgetId } from "@/store/dashboard-store";
 
 // Code-split per widget — dashboard's chart/gauge weight (recharts, three.js
@@ -38,18 +37,12 @@ const WeatherWidget = dynamic(() =>
   import("@/features/dashboard/widgets/weather-widget").then((m) => m.WeatherWidget),
 );
 
-const RamWidget = () => (
-  <GaugeWidget title="RAM" metric="ram" color={CHART_COLORS.blue} />
-);
-const GpuWidget = () => (
-  <GaugeWidget title="GPU" metric="gpu" color={CHART_COLORS.purple} />
-);
+const RamWidget = () => <GaugeWidget title="RAM" metric="ram" warnAt={85} />;
+const GpuWidget = () => <GaugeWidget title="GPU" metric="gpu" warnAt={90} />;
 const TemperatureWidget = () => (
-  <GaugeWidget title="Core Temp" metric="temperature" color={CHART_COLORS.warning} unit="°C" />
+  <GaugeWidget title="Core Temp" metric="temperature" unit="°C" warnAt={75} />
 );
-const AiProcessingWidget = () => (
-  <GaugeWidget title="AI Processing" metric="aiLoad" color={CHART_COLORS.cyan} />
-);
+const AiProcessingWidget = () => <GaugeWidget title="AI Processing" metric="aiLoad" />;
 
 export const WIDGETS: Record<WidgetId, ComponentType> = {
   core: CoreWidget,

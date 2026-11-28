@@ -10,28 +10,83 @@ import { useSystemStore } from "@/store/system-store";
 interface BootStep {
   at: number; // progress fraction when this line appears
   text: string;
+  /** A reading from this browser; shown in full white so it stands apart from the scripted lines. */
+  value?: string;
 }
 
-const BOOT_STEPS: BootStep[] = [
-  { at: 0.04, text: "Initialising power core" },
-  { at: 0.14, text: "Scanning hardware matrix" },
-  { at: 0.28, text: "Checking subsystem integrity" },
+const SCRIPTED: BootStep[] = [
+  { at: 0.03, text: "Initialising power core" },
+  { at: 0.16, text: "Scanning hardware matrix" },
   { at: 0.42, text: "Mounting encrypted volumes" },
-  { at: 0.55, text: "Loading AI modules" },
-  { at: 0.68, text: "Calibrating neural lattice" },
-  { at: 0.8, text: "Establishing satellite uplink" },
+  { at: 0.58, text: "Loading AI modules" },
+  { at: 0.74, text: "Calibrating neural lattice" },
   { at: 0.9, text: "Synchronising voice interface" },
-  { at: 0.97, text: "Artificial intelligence online" },
+  { at: 0.98, text: "Artificial intelligence online" },
 ];
 
-/** Full-screen boot: glowing core, scrolling checklist, progress %, skippable. */
+type NavigatorWithHints = Navigator & {
+  deviceMemory?: number;
+  connection?: { effectiveType?: string };
+};
+
+/** Real, harmless facts about the visitor's device, read once on mount. */
+function readDiagnostics(): BootStep[] {
+  const nav = navigator as NavigatorWithHints;
+  const steps: BootStep[] = [];
+  if (nav.hardwareConcurrency) steps.push({ at: 0.24, text: "CPU threads", value: String(nav.hardwareConcurrency) });
+  if (nav.deviceMemory) steps.push({ at: 0.32, text: "Memory", value: `${nav.deviceMemory} GB` });
+  steps.push({ at: 0.5, text: "Display", value: `${screen.width}×${screen.height} @${window.devicePixelRatio}x` });
+  if (nav.connection?.effectiveType) steps.push({ at: 0.66, text: "Network", value: nav.connection.effectiveType.toUpperCase() });
+  steps.push({ at: 0.82, text: "Timezone", value: Intl.DateTimeFormat().resolvedOptions().timeZone });
+  return steps;
+}
+
+/** Fine line art behind the pill: orbits, axes and nodes. Decorative. */
+function Schematic() {
+  const nodes = [-470, -300, 300, 470];
+  return (
+    <svg
+      viewBox="-800 -450 1600 900"
+      preserveAspectRatio="xMidYMid slice"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      aria-hidden
+    >
+      <g fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="1">
+        <circle r="400" />
+        <circle r="250" strokeDasharray="2 6" />
+        <circle r="120" />
+        <circle cx="-370" r="330" />
+        <circle cx="370" r="330" />
+        <circle cx="-470" r="78" />
+        <circle cx="470" r="78" />
+        <ellipse rx="660" ry="170" strokeDasharray="2 6" />
+      </g>
+      <g stroke="rgba(255,255,255,0.1)" strokeDasharray="1 5">
+        <line x1="-760" x2="760" y1="0" y2="0" />
+        <line x1="0" x2="0" y1="-430" y2="430" />
+      </g>
+      {nodes.map((x) => (
+        <circle key={x} cx={x} cy="0" r="3.5" fill="rgba(242,242,242,0.7)" />
+      ))}
+    </svg>
+  );
+}
+
+/** Boot screen: diagnostics, a liquid progress pill, then a soft hand-off to the dashboard. Skippable. */
 export function BootSequence() {
   const completeBoot = useSystemStore((s) => s.completeBoot);
   const playSound = useSound();
   const motionSafe = useMotionSafe();
   const [progress, setProgress] = useState(0);
+  const [diagnostics, setDiagnostics] = useState<BootStep[]>([]);
   const startRef = useRef<number | null>(null);
   const doneRef = useRef(false);
+
+  useEffect(() => {
+    // navigator/screen exist only after mount
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDiagnostics(readDiagnostics());
+  }, []);
 
   useEffect(() => {
     playSound("boot");
@@ -39,12 +94,12 @@ export function BootSequence() {
     const tick = (time: number) => {
       startRef.current ??= time;
       const fraction = Math.min(1, (time - startRef.current) / BOOT_TOTAL_MS);
-      // Ease the readout so it lingers near the end like real firmware.
+      // ease out so the readout lingers near the end like real firmware
       setProgress(Math.round((1 - Math.pow(1 - fraction, 2)) * 100));
       if (fraction >= 1) {
         if (!doneRef.current) {
           doneRef.current = true;
-          setTimeout(completeBoot, 400);
+          setTimeout(completeBoot, 450);
         }
         return;
       }
@@ -62,82 +117,83 @@ export function BootSequence() {
     return () => window.removeEventListener("keydown", onKey);
   }, [completeBoot]);
 
-  const visibleSteps = useMemo(
-    () => BOOT_STEPS.filter((step) => progress / 100 >= step.at),
-    [progress],
+  const steps = useMemo(
+    () => [...SCRIPTED, ...diagnostics].sort((a, b) => a.at - b.at),
+    [diagnostics],
   );
+  const visible = steps.filter((step) => progress / 100 >= step.at);
+  const online = progress >= 100;
 
   return (
     <motion.div
-      className="relative z-20 flex h-full flex-col items-center justify-center gap-10 bg-background"
+      className="relative z-20 h-full overflow-hidden bg-ink"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.06, filter: "blur(8px)" }}
-      transition={{ duration: 0.7 }}
+      exit={{ opacity: 0, scale: 1.04, filter: "blur(10px)" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Power core */}
-      <div className="relative flex items-center justify-center">
-        <motion.div
-          className="absolute h-52 w-52 rounded-full bg-kreku/10 blur-2xl"
-          animate={motionSafe ? { scale: [1, 1.25, 1], opacity: [0.4, 0.9, 0.4] } : { opacity: 0.6 }}
-          transition={motionSafe ? { duration: 2.2, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
-        />
-        <motion.div
-          className="h-36 w-36 rounded-full border border-kreku/40"
-          animate={motionSafe ? { rotate: 360 } : { rotate: 0 }}
-          transition={motionSafe ? { duration: 8, repeat: Infinity, ease: "linear" } : { duration: 0 }}
-          style={{
-            background:
-              "conic-gradient(from 0deg, transparent 0deg, var(--kreku-accent-soft) 90deg, transparent 180deg)",
-          }}
-        />
-        <motion.div
-          className="absolute h-20 w-20 rounded-full bg-kreku/25 glow-accent"
-          animate={motionSafe ? { scale: [0.9, 1.08, 0.9] } : { scale: 1 }}
-          transition={motionSafe ? { duration: 1.6, repeat: Infinity, ease: "easeInOut" } : { duration: 0 }}
-        />
-        <span className="font-display absolute text-xl font-bold tracking-[0.3em] text-glow">
-          {APP_NAME}
-        </span>
+      {/* a slow, dark liquid body drifting behind everything */}
+      <div aria-hidden className="kreku-pool kreku-liquid absolute left-1/2 top-1/2 h-[46vmin] w-[46vmin] -translate-x-1/2 -translate-y-1/2" />
+      <Schematic />
+
+      {/* top corners */}
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5 md:p-8">
+        <span className="font-display text-xs font-semibold tracking-[0.32em] text-paper">{APP_NAME}</span>
+        <span className="meta-label tabular-nums">{APP_TAGLINE}</span>
       </div>
 
-      {/* Progress readout */}
-      <div className="flex w-72 flex-col items-center gap-3 sm:w-96">
+      {/* centre: liquid progress pill */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-5">
         <div
-          className="h-1 w-full overflow-hidden rounded-full bg-white/10"
           role="progressbar"
+          aria-label="Boot progress"
           aria-valuenow={progress}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label="Boot progress"
+          className="glass-strong holo-border relative h-14 w-64 overflow-hidden rounded-full sm:w-72"
         >
-          <motion.div
-            className="h-full rounded-full bg-kreku glow-accent"
+          {/* the fill: a column of liquid whose top edge is a moving wave */}
+          <div
+            className="absolute inset-y-0 left-0 overflow-hidden transition-[width] duration-200 ease-out"
             style={{ width: `${progress}%` }}
-          />
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(191,195,199,0.16),rgba(242,242,242,0.32))]" />
+            <svg
+              className={motionSafe ? "kreku-wave absolute -right-3 top-0 h-full w-6" : "absolute -right-3 top-0 h-full w-6"}
+              viewBox="0 0 24 56"
+              preserveAspectRatio="none"
+              aria-hidden
+            >
+              <path d="M12 0 C 20 7, 4 14, 12 21 S 20 35, 12 42 S 4 52, 12 56 L 0 56 L 0 0 Z" fill="rgba(242,242,242,0.32)" />
+            </svg>
+          </div>
+          <span className="relative flex h-full items-center justify-center gap-3 font-mono text-[11px] tracking-[0.28em] text-paper uppercase">
+            {online ? "System online" : "Initialising"}
+            <span className="tabular-nums text-white/55">{String(progress).padStart(3, "0")}</span>
+          </span>
         </div>
-        <div className="flex w-full items-center justify-between font-mono text-xs text-muted-foreground">
-          <span>{APP_TAGLINE.toUpperCase()}</span>
-          <span className="text-kreku">{progress}%</span>
-        </div>
+        <p className="meta-label">Personal operating system</p>
       </div>
 
-      {/* Boot checklist */}
+      {/* bottom-left: diagnostics */}
       <div
-        className="flex h-40 w-72 flex-col gap-1.5 overflow-hidden font-mono text-xs sm:w-96"
+        className="absolute bottom-5 left-5 w-[min(22rem,calc(100%-2.5rem))] font-mono text-[10px] leading-5 tracking-[0.1em] uppercase md:bottom-8 md:left-8"
         aria-live="polite"
       >
         <AnimatePresence initial={false}>
-          {visibleSteps.slice(-7).map((step) => (
+          {visible.slice(-7).map((step) => (
             <motion.div
               key={step.text}
-              initial={{ opacity: 0, x: -12 }}
+              initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2 text-muted-foreground"
+              transition={{ duration: 0.25 }}
+              className="flex gap-2 text-white/40"
             >
-              <span className="text-kreku-success">▸</span>
+              <span aria-hidden>&gt;&gt;</span>
               <span>{step.text}</span>
-              <span className="ml-auto text-kreku-success/80">OK</span>
+              <span className="ml-auto pl-3 text-right">
+                {step.value ? <span className="text-paper normal-case">{step.value}</span> : "ok"}
+              </span>
             </motion.div>
           ))}
         </AnimatePresence>
@@ -146,9 +202,10 @@ export function BootSequence() {
       <button
         type="button"
         onClick={completeBoot}
-        className="absolute bottom-8 rounded-full border border-white/10 px-4 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-kreku/50 hover:text-kreku"
+        className="absolute bottom-5 right-5 flex h-9 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-white/25 hover:text-paper md:bottom-8 md:right-8"
       >
-        SKIP BOOT — ESC
+        Skip boot
+        <kbd className="rounded border border-white/10 px-1 text-[9px] text-white/40">Esc</kbd>
       </button>
     </motion.div>
   );

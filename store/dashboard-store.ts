@@ -27,12 +27,12 @@ export const DEFAULT_LAYOUT: Layout = [
   { i: "network", x: 8, y: 0, w: 4, h: 5, minW: 2, minH: 3 },
   { i: "temperature", x: 8, y: 5, w: 2, h: 4, minW: 2, minH: 3 },
   { i: "ai-processing", x: 10, y: 5, w: 2, h: 4, minW: 2, minH: 3 },
-  { i: "security", x: 0, y: 9, w: 3, h: 6, minW: 2, minH: 4 },
-  { i: "logs", x: 3, y: 9, w: 5, h: 6, minW: 3, minH: 4 },
-  { i: "weather", x: 8, y: 9, w: 4, h: 3, minW: 2, minH: 3 },
-  { i: "tasks", x: 8, y: 12, w: 4, h: 3, minW: 2, minH: 3 },
-  { i: "crypto", x: 0, y: 15, w: 6, h: 5, minW: 3, minH: 4 },
-  { i: "music", x: 6, y: 15, w: 6, h: 5, minW: 3, minH: 3 },
+  { i: "security", x: 0, y: 9, w: 3, h: 8, minW: 2, minH: 4 },
+  { i: "logs", x: 3, y: 9, w: 5, h: 8, minW: 3, minH: 4 },
+  { i: "weather", x: 8, y: 9, w: 4, h: 4, minW: 2, minH: 3 },
+  { i: "tasks", x: 8, y: 13, w: 4, h: 4, minW: 2, minH: 3 },
+  { i: "crypto", x: 0, y: 17, w: 6, h: 5, minW: 3, minH: 4 },
+  { i: "music", x: 6, y: 17, w: 6, h: 5, minW: 3, minH: 3 },
 ];
 
 interface DashboardState {
@@ -55,6 +55,11 @@ export const useDashboardStore = create<DashboardState>()(
           layoutVersion: (state.layoutVersion ?? 0) + 1,
         })),
     }),
-    { name: "kreku-dashboard" },
+    {
+      name: "kreku-dashboard",
+      // v2: the glass redesign has roomier widgets, so saved layouts from v1 reset to the new default
+      version: 2,
+      migrate: () => ({ layout: DEFAULT_LAYOUT, layoutVersion: 0 }),
+    },
   ),
 );

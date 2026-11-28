@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { GlassPanel } from "@/components/kreku/glass-panel";
+import { SourceBadge } from "@/components/kreku/source-badge";
 import { StatusDot } from "@/components/kreku/status-dot";
 import { AiCore } from "@/features/core/ai-core";
 import { RadarSweep } from "@/features/mission/radar-sweep";
@@ -43,19 +44,21 @@ export function MissionView() {
             animate="animate"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] tracking-widest text-muted-foreground">
-                {readout.label}
+              <span className="flex items-center gap-2">
+                <span className="meta-label">{readout.label}</span>
+                <SourceBadge source="simulated" />
               </span>
-              <StatusDot tone={readout.tone} />
+              <StatusDot tone={readout.tone} pulse={false} />
             </div>
-            <p className="font-display mt-2 text-2xl text-kreku text-glow tabular-nums">
+            <p className="font-display mt-2 text-2xl font-light tracking-tight text-paper tabular-nums">
               {readout.value}
             </p>
           </GlassPanel>
         ))}
         <GlassPanel className="p-4" custom={4} variants={stagger} initial="initial" animate="animate">
-          <span className="font-mono text-[11px] tracking-widest text-muted-foreground">
-            RADAR
+          <span className="flex items-center gap-2">
+            <span className="meta-label">Radar</span>
+            <SourceBadge source="simulated" />
           </span>
           <RadarSweep className="mt-3" />
         </GlassPanel>
@@ -70,10 +73,10 @@ export function MissionView() {
         transition={{ duration: 0.6 }}
       >
         <AiCore className="absolute inset-0" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between p-4 font-mono text-[11px] text-muted-foreground">
-          <span>KREKU CORE v5.2.1</span>
-          <span className="flex items-center gap-2">
-            <StatusDot tone="accent" /> HOLOGRAPHIC LINK STABLE
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
+          <span className="meta-label">Kreku core v5.2.1</span>
+          <span className="meta-label flex items-center gap-2">
+            <StatusDot tone="neutral" pulse={false} /> Link stable
           </span>
         </div>
       </GlassPanel>
@@ -85,8 +88,9 @@ export function MissionView() {
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5, delay: 0.15 }}
       >
-        <span className="font-mono text-[11px] tracking-widest text-muted-foreground">
-          LIVE OPERATIONS FEED
+        <span className="flex items-center gap-2">
+          <span className="meta-label">Operations feed</span>
+          <SourceBadge source="simulated" />
         </span>
         <ul className="mt-3 flex flex-1 flex-col gap-2 overflow-y-auto font-mono text-xs">
           {activity.length === 0 && (
@@ -99,7 +103,7 @@ export function MissionView() {
               animate={{ opacity: 1, x: 0 }}
               className="flex items-baseline gap-2 border-b border-white/5 pb-2"
             >
-              <span className="shrink-0 text-kreku/70">{formatClock(event.timestamp)}</span>
+              <span className="shrink-0 text-white/30 tabular-nums">{formatClock(event.timestamp)}</span>
               <span>
                 <span className="text-foreground">{event.label}</span>{" "}
                 <span className="text-muted-foreground">{event.detail}</span>

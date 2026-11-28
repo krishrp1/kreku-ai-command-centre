@@ -52,8 +52,9 @@ export function CommandCentre() {
           <motion.div
             key="os"
             className="relative z-10 flex h-full flex-col"
-            initial={{ opacity: 0, scale: 1.02 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 1.015, filter: "blur(8px)" }}
+            // filter must end as "none": any filter here would cut the glass off from the backdrop it blurs
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <a

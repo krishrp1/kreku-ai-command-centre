@@ -4,13 +4,21 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* animatable so the panel sheen can fade in and out */
+@property --sheen {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
-  --font-heading: var(--font-display);
-  --font-display: var(--font-display);
+  /* display text (wordmark, big numerals) uses the same sans as the UI */
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -51,78 +59,95 @@
   /* KREKU accent system — resolved from the active accent (see [data-accent]) */
   --color-kreku: var(--kreku-accent);
   --color-kreku-soft: var(--kreku-accent-soft);
-  --color-kreku-cyan: #00e5ff;
-  --color-kreku-blue: #3b82f6;
-  --color-kreku-purple: #8b5cf6;
-  --color-kreku-teal: #14b8a6;
-  --color-kreku-danger: #ff3b30;
-  --color-kreku-warning: #f59e0b;
-  --color-kreku-success: #22c55e;
+  /* Monochrome surfaces and silver tones; colour only for accent and state */
+  --color-ink: #050505;
+  --color-charcoal: #101010;
+  --color-graphite: #1c1c1c;
+  --color-steel: #292929;
+  --color-silver: #bfc3c7;
+  --color-paper: #f2f2f2;
+  /* legacy hue names kept so older classes resolve to the silver scale */
+  --color-kreku-cyan: #f2f2f2;
+  --color-kreku-blue: #bfc3c7;
+  --color-kreku-purple: #8a8f95;
+  --color-kreku-teal: #bfc3c7;
+  --color-kreku-danger: #f08a84;
+  --color-kreku-warning: #e9b266;
+  --color-kreku-success: #7fd6a4;
 }
 
 :root {
-  /* Deep-space dark is the only base theme; accent hue is user-switchable */
-  --background: #05060a;
-  --foreground: #ffffff;
-  --card: rgba(15, 20, 30, 0.45);
-  --card-foreground: #ffffff;
-  --popover: rgba(10, 14, 22, 0.92);
-  --popover-foreground: #ffffff;
-  --primary: var(--kreku-accent);
-  --primary-foreground: #04070c;
+  /* Liquid glass on deep black; the accent hue is user-switchable */
+  --background: #050505;
+  --foreground: #f2f2f2;
+  --card: rgba(18, 18, 18, 0.55);
+  --card-foreground: #f2f2f2;
+  --popover: rgba(14, 14, 14, 0.9);
+  --popover-foreground: #f2f2f2;
+  --primary: #f2f2f2;
+  --primary-foreground: #050505;
   --secondary: rgba(255, 255, 255, 0.06);
-  --secondary-foreground: #ffffff;
+  --secondary-foreground: #f2f2f2;
   --muted: rgba(255, 255, 255, 0.05);
-  --muted-foreground: rgba(255, 255, 255, 0.65);
-  --accent: rgba(255, 255, 255, 0.08);
-  --accent-foreground: #ffffff;
-  --destructive: #ff3b30;
-  --border: rgba(255, 255, 255, 0.09);
+  --muted-foreground: #9a9ea3;
+  --accent: rgba(255, 255, 255, 0.07);
+  --accent-foreground: #f2f2f2;
+  --destructive: #f08a84;
+  --border: rgba(255, 255, 255, 0.08);
   --input: rgba(255, 255, 255, 0.1);
-  --ring: var(--kreku-accent);
-  --chart-1: #00e5ff;
-  --chart-2: #3b82f6;
-  --chart-3: #8b5cf6;
-  --chart-4: #14b8a6;
-  --chart-5: #f59e0b;
-  --radius: 0.75rem;
-  --sidebar: rgba(10, 14, 22, 0.6);
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: var(--kreku-accent);
-  --sidebar-primary-foreground: #04070c;
-  --sidebar-accent: rgba(255, 255, 255, 0.08);
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.09);
-  --sidebar-ring: var(--kreku-accent);
+  --ring: rgba(242, 242, 242, 0.6);
+  --chart-1: #f2f2f2;
+  --chart-2: #bfc3c7;
+  --chart-3: #8a8f95;
+  --chart-4: #5c6066;
+  --chart-5: #6fdceb;
+  --radius: 0.875rem;
+  --sidebar: rgba(16, 16, 16, 0.7);
+  --sidebar-foreground: #f2f2f2;
+  --sidebar-primary: #f2f2f2;
+  --sidebar-primary-foreground: #050505;
+  --sidebar-accent: rgba(255, 255, 255, 0.07);
+  --sidebar-accent-foreground: #f2f2f2;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: rgba(242, 242, 242, 0.6);
 
-  --kreku-accent: #00e5ff;
-  --kreku-accent-soft: rgba(0, 229, 255, 0.14);
-  --kreku-glass-blur: 18px;
-  --kreku-glow: 0 0 24px;
+  --kreku-accent: #6fdceb;
+  --kreku-accent-soft: rgba(111, 220, 235, 0.12);
+  --kreku-glass-blur: 22px;
+  --kreku-glow: 0 0 18px;
+  /* the silver edge every glass surface catches */
+  --glass-edge: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.06) 28%,
+    rgba(255, 255, 255, 0) 52%,
+    rgba(255, 255, 255, 0.05) 78%,
+    rgba(255, 255, 255, 0.16)
+  );
 }
 
 [data-accent="blue"] {
-  --kreku-accent: #3b82f6;
-  --kreku-accent-soft: rgba(59, 130, 246, 0.14);
+  --kreku-accent: #7fa6f5;
+  --kreku-accent-soft: rgba(127, 166, 245, 0.12);
 }
 [data-accent="purple"] {
-  --kreku-accent: #8b5cf6;
-  --kreku-accent-soft: rgba(139, 92, 246, 0.14);
+  --kreku-accent: #a99bf2;
+  --kreku-accent-soft: rgba(169, 155, 242, 0.12);
 }
 [data-accent="teal"] {
-  --kreku-accent: #14b8a6;
-  --kreku-accent-soft: rgba(20, 184, 166, 0.14);
+  --kreku-accent: #6fd1c3;
+  --kreku-accent-soft: rgba(111, 209, 195, 0.12);
 }
 [data-accent="red"] {
-  --kreku-accent: #ef4444;
-  --kreku-accent-soft: rgba(239, 68, 68, 0.14);
+  --kreku-accent: #f08a84;
+  --kreku-accent-soft: rgba(240, 138, 132, 0.12);
 }
 
 [data-contrast="high"] {
-  --card: rgba(8, 12, 20, 0.92);
-  --popover: rgba(6, 9, 16, 0.98);
-  --muted-foreground: rgba(255, 255, 255, 0.85);
-  --border: rgba(255, 255, 255, 0.35);
+  --card: rgba(12, 12, 12, 0.94);
+  --popover: rgba(8, 8, 8, 0.98);
+  --muted-foreground: #d4d6d9;
+  --border: rgba(255, 255, 255, 0.32);
 }
 
 @layer base {
@@ -137,7 +162,7 @@
     @apply bg-background text-foreground overflow-hidden;
   }
   ::selection {
-    background: var(--kreku-accent-soft);
+    background: rgba(242, 242, 242, 0.18);
     color: #fff;
   }
   *::-webkit-scrollbar {
@@ -152,7 +177,7 @@
     border-radius: 999px;
   }
   *::-webkit-scrollbar-thumb:hover {
-    background: var(--kreku-accent);
+    background: rgba(255, 255, 255, 0.3);
   }
   /*
    * Default positioning context for .holo-border's ::after overlay. Lives in
@@ -167,38 +192,65 @@
 }
 
 @layer utilities {
-  /* Frosted holographic surface used by every panel */
+  /*
+   * Liquid glass. Panels are the most see-through; chrome (.glass-strong)
+   * and popovers are denser so text always keeps its contrast. A faint
+   * top-left sheen plus an inset top highlight give the surface thickness.
+   */
   .glass {
-    background: var(--card);
-    backdrop-filter: blur(var(--kreku-glass-blur)) saturate(1.4);
-    -webkit-backdrop-filter: blur(var(--kreku-glass-blur)) saturate(1.4);
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 42%, rgba(255, 255, 255, 0.025)),
+      var(--card);
+    backdrop-filter: blur(var(--kreku-glass-blur)) saturate(1.25);
+    -webkit-backdrop-filter: blur(var(--kreku-glass-blur)) saturate(1.25);
     border: 1px solid var(--border);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.015),
+      0 18px 40px -24px rgba(0, 0, 0, 0.9);
   }
   .glass-strong {
-    background: var(--popover);
-    backdrop-filter: blur(calc(var(--kreku-glass-blur) * 1.4)) saturate(1.5);
-    -webkit-backdrop-filter: blur(calc(var(--kreku-glass-blur) * 1.4)) saturate(1.5);
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 45%, rgba(255, 255, 255, 0.03)),
+      rgba(16, 16, 16, 0.74);
+    backdrop-filter: blur(calc(var(--kreku-glass-blur) * 1.3)) saturate(1.3);
+    -webkit-backdrop-filter: blur(calc(var(--kreku-glass-blur) * 1.3)) saturate(1.3);
     border: 1px solid var(--border);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 24px 48px -28px rgba(0, 0, 0, 0.95);
   }
+  /* a pool of light that follows the cursor across a panel (GlassPanel sets --mx/--my) */
+  .glass.glass-sheen {
+    background:
+      radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / calc(0.055 * var(--sheen))), transparent 65%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 42%, rgba(255, 255, 255, 0.025)),
+      var(--card);
+    transition:
+      --sheen 450ms ease,
+      border-color 300ms ease;
+  }
+  @media (hover: hover) {
+    .glass.glass-sheen:hover {
+      --sheen: 1;
+      border-color: rgba(255, 255, 255, 0.13);
+    }
+  }
+  /* soft silver bloom for the few things that should feel lit */
   .glow-accent {
-    box-shadow: var(--kreku-glow) color-mix(in srgb, var(--kreku-accent) 35%, transparent);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 24px -10px rgba(255, 255, 255, 0.18);
   }
   .text-glow {
-    text-shadow: 0 0 12px color-mix(in srgb, var(--kreku-accent) 60%, transparent);
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
   }
+  /* specular edge: a thin silver rim, brightest where light hits the top-left */
   .holo-border::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(
-      130deg,
-      color-mix(in srgb, var(--kreku-accent) 55%, transparent),
-      transparent 30%,
-      transparent 70%,
-      color-mix(in srgb, var(--kreku-accent) 35%, transparent)
-    );
+    background: var(--glass-edge);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -213,9 +265,18 @@
     background: repeating-linear-gradient(
       0deg,
       transparent 0 2px,
-      rgba(255, 255, 255, 0.015) 2px 4px
+      rgba(255, 255, 255, 0.012) 2px 4px
     );
     pointer-events: none;
+  }
+  /* small uppercase mono label used for metadata across the app */
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
 }
 
@@ -251,6 +312,62 @@
   }
 }
 
+@keyframes kreku-pool {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6vw, 4vh, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-3vw, 7vh, 0) scale(0.95);
+  }
+}
+.kreku-pool {
+  animation: kreku-pool 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* boot: a dark glossy body that slowly changes shape */
+@keyframes kreku-liquid {
+  0%,
+  100% {
+    border-radius: 48% 52% 46% 54% / 52% 44% 56% 48%;
+  }
+  50% {
+    border-radius: 56% 44% 52% 48% / 44% 56% 46% 54%;
+  }
+}
+.kreku-liquid {
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.16), rgba(60, 63, 67, 0.25) 22%, rgba(16, 16, 16, 0.9) 58%, #050505 80%);
+  box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.04), 0 0 120px rgba(191, 195, 199, 0.06);
+  animation:
+    kreku-liquid 9s ease-in-out infinite,
+    kreku-pool 30s ease-in-out infinite;
+}
+/* boot: the wave on the liquid's leading edge */
+@keyframes kreku-wave {
+  to {
+    transform: translateY(-21px);
+  }
+}
+.kreku-wave {
+  height: calc(100% + 21px);
+  animation: kreku-wave 1.4s linear infinite;
+}
+
+@keyframes kreku-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+}
+.kreku-rise {
+  animation: kreku-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 120ms);
+}
+
 .animate-kreku-pulse {
   animation: kreku-pulse 2.4s ease-in-out infinite;
 }
@@ -280,11 +397,11 @@
   will-change: transform;
 }
 .react-grid-item.react-draggable-dragging .glass {
-  box-shadow: 0 0 32px color-mix(in srgb, var(--kreku-accent) 30%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 60px -20px rgba(0, 0, 0, 0.95);
 }
 .react-grid-item.react-grid-placeholder {
-  background: var(--kreku-accent-soft);
-  border: 1px dashed color-mix(in srgb, var(--kreku-accent) 50%, transparent);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-xl);
   opacity: 0.6;
   transition-duration: 100ms;
@@ -307,9 +424,19 @@
   bottom: 5px;
   width: 8px;
   height: 8px;
-  border-right: 2px solid rgba(255, 255, 255, 0.35);
-  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+  border-right: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.25);
   border-bottom-right-radius: 3px;
+}
+
+/* Phones: backdrop blur is the expensive part of glass, so use less of it */
+@media (max-width: 767px) {
+  :root {
+    --kreku-glass-blur: 12px;
+  }
+  .kreku-pool:not(.kreku-liquid) {
+    animation: none;
+  }
 }
 
 /* Motion is opt-out: both the OS preference and the in-app toggle kill it */

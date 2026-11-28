@@ -51,7 +51,7 @@ export function AssistantChat({ className }: { className?: string }) {
             className={cn(
               "max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed",
               message.role === "assistant"
-                ? "border border-kreku/20 bg-kreku/8 text-foreground"
+                ? "border border-white/10 bg-white/[0.04] text-foreground"
                 : "ml-auto bg-white/8 text-foreground",
             )}
           >
@@ -59,7 +59,7 @@ export function AssistantChat({ className }: { className?: string }) {
             {message.role === "assistant" &&
               status === "responding" &&
               message === messages[messages.length - 1] && (
-                <span className="ml-1 inline-block h-3.5 w-1.5 animate-kreku-pulse bg-kreku align-middle" />
+                <span className="ml-1 inline-block h-3.5 w-1.5 animate-kreku-pulse bg-paper align-middle" />
               )}
           </motion.div>
         ))}
@@ -68,13 +68,13 @@ export function AssistantChat({ className }: { className?: string }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: motionSafe ? 0.2 : 0 }}
-            className="flex w-fit items-center gap-1.5 rounded-xl border border-kreku/20 bg-kreku/8 px-3 py-2"
+            className="flex w-fit items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2"
             aria-label="Assistant is thinking"
           >
             {[0, 1, 2].map((dot) => (
               <motion.span
                 key={dot}
-                className="h-1.5 w-1.5 rounded-full bg-kreku"
+                className="h-1.5 w-1.5 rounded-full bg-silver"
                 animate={motionSafe ? { opacity: [0.3, 1, 0.3] } : { opacity: 0.7 }}
                 transition={
                   motionSafe
@@ -94,7 +94,7 @@ export function AssistantChat({ className }: { className?: string }) {
               key={prompt}
               type="button"
               onClick={() => submit(prompt)}
-              className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-kreku/50 hover:text-kreku"
+              className="rounded-full border border-white/10 px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-white/25 hover:text-paper"
             >
               {prompt}
             </button>
@@ -123,7 +123,7 @@ export function AssistantChat({ className }: { className?: string }) {
             type="submit"
             disabled={busy || !input.trim()}
             aria-label="Send message"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-kreku/40 bg-kreku/10 text-kreku transition-all hover:glow-accent disabled:opacity-40"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-paper text-ink transition-transform hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
           >
             <SendHorizonal className="h-4 w-4" aria-hidden />
           </button>

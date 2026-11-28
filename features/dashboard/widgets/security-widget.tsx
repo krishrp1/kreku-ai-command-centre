@@ -15,20 +15,20 @@ const CHECKS = [
 
 function SecurityWidgetImpl() {
   return (
-    <WidgetShell title="Security">
-      <ul className="flex h-full flex-col justify-center gap-2.5">
+    <WidgetShell title="Security" source="simulated">
+      <ul className="flex h-full flex-col justify-center divide-y divide-white/[0.05]">
         {CHECKS.map((check) => {
           const Icon = check.icon;
           return (
-            <li key={check.label} className="flex items-center gap-3">
-              <Icon className="h-4 w-4 shrink-0 text-kreku" aria-hidden />
+            <li key={check.label} className="flex items-center gap-3 py-2">
+              <Icon className="h-4 w-4 shrink-0 text-silver/70" strokeWidth={1.5} aria-hidden />
               <div className="min-w-0 flex-1 leading-tight">
-                <p className="text-xs text-foreground">{check.label}</p>
+                <p className="text-[13px] text-paper">{check.label}</p>
                 <p className="truncate font-mono text-[10px] text-muted-foreground">
                   {check.detail}
                 </p>
               </div>
-              <StatusDot tone={check.tone} pulse={check.tone !== "success"} />
+              <StatusDot tone={check.tone} pulse={false} />
             </li>
           );
         })}

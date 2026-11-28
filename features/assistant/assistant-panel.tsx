@@ -34,7 +34,7 @@ export function AssistantPanel() {
             transition={{ duration: motionSafe ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="mb-3 flex items-center gap-2">
-              <Bot className="h-4 w-4 text-kreku" aria-hidden />
+              <Bot className="h-4 w-4 text-paper" strokeWidth={1.5} aria-hidden />
               <span className="font-display text-xs tracking-widest text-foreground">
                 KREKU ASSISTANT
               </span>
@@ -64,7 +64,7 @@ export function AssistantPanel() {
               setOpen(true);
             }}
             aria-label="Open assistant"
-            className="glass-strong flex h-13 w-13 items-center justify-center rounded-full p-3.5 text-kreku glow-accent"
+            className="glass-strong holo-border flex h-13 w-13 items-center justify-center rounded-full p-3.5 text-paper transition-transform hover:scale-105"
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
@@ -72,7 +72,7 @@ export function AssistantPanel() {
             whileHover={motionSafe ? { scale: 1.08 } : undefined}
             whileTap={motionSafe ? { scale: 0.94 } : undefined}
           >
-            <Bot className="h-6 w-6" aria-hidden />
+            <Bot className="h-6 w-6" strokeWidth={1.5} aria-hidden />
           </motion.button>
         )}
       </AnimatePresence>

@@ -13,6 +13,7 @@ import {
 import {
   AreaGradient,
   CHART_AXIS_PROPS,
+  CHART_CURSOR,
   CHART_GRID_PROPS,
   KrekuTooltip,
 } from "@/components/charts/chart-theme";
@@ -33,27 +34,28 @@ function CpuWidgetImpl() {
   return (
     <WidgetShell
       title="CPU Usage"
+      source="simulated"
       action={
         <CountUp
           value={current}
           format={formatPercent}
-          className="font-display text-lg text-kreku text-glow tabular-nums"
+          className="font-display text-xl font-light tracking-tight text-paper tabular-nums"
         />
       }
     >
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 4, right: 4, bottom: 0, left: -26 }}>
-          <AreaGradient id="cpu-fill" color={CHART_COLORS.cyan} />
+          <AreaGradient id="cpu-fill" color={CHART_COLORS.primary} />
           <CartesianGrid {...CHART_GRID_PROPS} />
           <XAxis dataKey="time" {...CHART_AXIS_PROPS} interval="preserveStartEnd" minTickGap={48} />
           <YAxis domain={[0, 100]} {...CHART_AXIS_PROPS} />
-          <Tooltip content={KrekuTooltip} cursor={{ stroke: "rgba(255,255,255,0.2)" }} />
+          <Tooltip content={KrekuTooltip} cursor={CHART_CURSOR} />
           <Area
             type="monotone"
             dataKey="cpu"
             name="CPU"
-            stroke={CHART_COLORS.cyan}
-            strokeWidth={2}
+            stroke={CHART_COLORS.primary}
+            strokeWidth={1.25}
             fill="url(#cpu-fill)"
             isAnimationActive={false}
             dot={false}

@@ -23,7 +23,7 @@ function WeatherWidgetImpl() {
   const Icon = data ? CATEGORY_ICONS[data.category] : Cloud;
 
   return (
-    <WidgetShell title={data ? `Weather — ${data.city}` : "Weather"}>
+    <WidgetShell title={data ? `Weather · ${data.city}` : "Weather"} source={data ? "live" : undefined}>
       <div className="flex h-full items-center gap-4">
         {isError && !data ? (
           <div className="flex items-center gap-3 text-muted-foreground">
@@ -40,9 +40,9 @@ function WeatherWidgetImpl() {
           </div>
         ) : (
           <div className="flex items-center gap-3">
-            <Icon className="h-9 w-9 text-kreku" aria-hidden />
+            <Icon className="h-9 w-9 text-paper" strokeWidth={1.25} aria-hidden />
             <div className="leading-tight">
-              <p className="font-display text-2xl tabular-nums">{data.tempC}°C</p>
+              <p className="font-display text-3xl font-light tracking-tight tabular-nums">{data.tempC}°</p>
               <p className="font-mono text-[10px] text-muted-foreground">{data.condition}</p>
             </div>
           </div>
@@ -54,7 +54,7 @@ function WeatherWidgetImpl() {
               return (
                 <div key={day.day} className="flex flex-col items-center gap-1">
                   <span className="font-mono text-[10px] text-muted-foreground">{day.day}</span>
-                  <DayIcon className="h-4 w-4 text-muted-foreground" aria-hidden />
+                  <DayIcon className="h-4 w-4 text-silver/70" strokeWidth={1.5} aria-hidden />
                   <span className="font-mono text-[10px] tabular-nums">{day.high}°</span>
                 </div>
               );

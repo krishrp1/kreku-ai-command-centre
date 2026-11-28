@@ -6,10 +6,11 @@ import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { GlassPanel } from "@/components/kreku/glass-panel";
+import { SourceBadge } from "@/components/kreku/source-badge";
 import { StatusDot } from "@/components/kreku/status-dot";
 import { useMotionSafe } from "@/hooks/use-motion-safe";
 
-const ACCENT = new THREE.Color("#00e5ff");
+const ACCENT = new THREE.Color("#dfe3e7");
 
 // Generated once at module load — random calls are impure during render.
 const SURFACE_POINTS = (() => {
@@ -58,11 +59,11 @@ function Globe() {
       </points>
       <mesh>
         <sphereGeometry args={[1.58, 32, 32]} />
-        <meshBasicMaterial color="#0a1420" transparent opacity={0.85} />
+        <meshBasicMaterial color="#0e0e0e" transparent opacity={0.9} />
       </mesh>
       {orbits.map((orbit) => (
         <group key={orbit.radius} rotation={[orbit.tilt, 0, orbit.tilt * 0.6]}>
-          <Line points={orbit.points} color="#00e5ff" transparent opacity={0.25} lineWidth={1} />
+          <Line points={orbit.points} color="#dfe3e7" transparent opacity={0.22} lineWidth={1} />
           <OrbitingSatellite radius={orbit.radius} speed={0.3 + orbit.radius * 0.1} />
         </group>
       ))}
@@ -108,11 +109,12 @@ export function SatelliteView() {
           <Globe />
           <Sparkles count={90} scale={8} size={1.4} speed={motionSafe ? 0.3 : 0} color={ACCENT} />
           <EffectComposer>
-            <Bloom intensity={0.7} luminanceThreshold={0.2} mipmapBlur />
+            <Bloom intensity={0.3} luminanceThreshold={0.6} mipmapBlur />
           </EffectComposer>
         </Canvas>
-        <div className="pointer-events-none absolute left-4 top-4 font-mono text-[11px] text-muted-foreground">
-          ORBITAL TRACKING — 3 ASSETS LOCKED
+        <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2">
+          <span className="meta-label">Orbital tracking · 3 assets</span>
+          <SourceBadge source="simulated" />
         </div>
       </GlassPanel>
 
@@ -125,7 +127,7 @@ export function SatelliteView() {
             </div>
             <p className="mt-1 font-mono text-xs text-muted-foreground">{satellite.orbit}</p>
             <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/10">
-              <div className="animate-kreku-shimmer h-full w-full rounded-full bg-gradient-to-r from-transparent via-kreku to-transparent bg-[length:200%_100%]" />
+              <div className="animate-kreku-shimmer h-full w-full rounded-full bg-gradient-to-r from-transparent via-white/45 to-transparent bg-[length:200%_100%]" />
             </div>
           </GlassPanel>
         ))}

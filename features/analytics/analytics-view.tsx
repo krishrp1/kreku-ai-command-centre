@@ -21,19 +21,21 @@ import {
 import {
   AreaGradient,
   CHART_AXIS_PROPS,
+  CHART_CURSOR,
   CHART_GRID_PROPS,
   KrekuTooltip,
 } from "@/components/charts/chart-theme";
 import { GlassPanel } from "@/components/kreku/glass-panel";
+import { SourceBadge } from "@/components/kreku/source-badge";
 import { CHART_COLORS } from "@/lib/constants";
 import { useLatestMetrics, useMetricsStore } from "@/store/metrics-store";
 import { formatClock } from "@/utils/format";
 
 const STORAGE = [
-  { name: "AI Models", value: 42, color: CHART_COLORS.cyan },
-  { name: "Telemetry", value: 26, color: CHART_COLORS.purple },
-  { name: "Archives", value: 19, color: CHART_COLORS.teal },
-  { name: "System", value: 13, color: CHART_COLORS.warning },
+  { name: "AI Models", value: 42, color: CHART_COLORS.primary },
+  { name: "Telemetry", value: 26, color: CHART_COLORS.secondary },
+  { name: "Archives", value: 19, color: CHART_COLORS.tertiary },
+  { name: "System", value: 13, color: CHART_COLORS.quaternary },
 ];
 
 const THROUGHPUT = [
@@ -46,6 +48,7 @@ const THROUGHPUT = [
 ];
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+  // every chart on this view is driven by the simulated telemetry feed or sample data
   return (
     <GlassPanel
       className="flex min-h-[260px] flex-col p-4"
@@ -53,9 +56,10 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45 }}
     >
-      <span className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-        {title}
-      </span>
+      <div className="mb-3 flex items-center gap-2">
+        <h2 className="meta-label text-silver">{title}</h2>
+        <SourceBadge source="simulated" />
+      </div>
       <div className="min-h-0 flex-1">{children}</div>
     </GlassPanel>
   );
@@ -81,20 +85,20 @@ export function AnalyticsView() {
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <Panel title="Power Output — Live">
+      <Panel title="Power Output">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={powerSeries} margin={{ top: 4, right: 4, bottom: 0, left: -26 }}>
-            <AreaGradient id="power-fill" color={CHART_COLORS.teal} />
+            <AreaGradient id="power-fill" color={CHART_COLORS.primary} />
             <CartesianGrid {...CHART_GRID_PROPS} />
             <XAxis dataKey="time" {...CHART_AXIS_PROPS} interval="preserveStartEnd" minTickGap={48} />
             <YAxis domain={[0, 100]} {...CHART_AXIS_PROPS} />
-            <Tooltip content={KrekuTooltip} cursor={{ stroke: "rgba(255,255,255,0.2)" }} />
+            <Tooltip content={KrekuTooltip} cursor={CHART_CURSOR} />
             <Area
               type="monotone"
               dataKey="power"
               name="Power"
-              stroke={CHART_COLORS.teal}
-              strokeWidth={2}
+              stroke={CHART_COLORS.primary}
+              strokeWidth={1.25}
               fill="url(#power-fill)"
               dot={false}
               isAnimationActive={false}
@@ -103,20 +107,21 @@ export function AnalyticsView() {
         </ResponsiveContainer>
       </Panel>
 
-      <Panel title="Subsystem Load — Radar">
+      <Panel title="Subsystem Load">
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={subsystems} outerRadius="78%">
-            <PolarGrid stroke="rgba(255,255,255,0.1)" />
+            <PolarGrid stroke="rgba(255,255,255,0.07)" />
             <PolarAngleAxis
               dataKey="subject"
-              tick={{ fill: "rgba(255,255,255,0.55)", fontSize: 10, fontFamily: "var(--font-mono)" }}
+              tick={{ fill: "rgba(191,195,199,0.6)", fontSize: 9, fontFamily: "var(--font-mono)" }}
             />
             <Radar
               dataKey="value"
               name="Load"
-              stroke={CHART_COLORS.cyan}
-              fill={CHART_COLORS.cyan}
-              fillOpacity={0.18}
+              stroke={CHART_COLORS.primary}
+              strokeWidth={1.25}
+              fill={CHART_COLORS.primary}
+              fillOpacity={0.08}
               isAnimationActive={false}
             />
             <Tooltip content={KrekuTooltip} />
@@ -156,7 +161,7 @@ export function AnalyticsView() {
         </div>
       </Panel>
 
-      <Panel title="Uplink Throughput — By Hour">
+      <Panel title="Uplink Throughput · By Hour">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={THROUGHPUT} margin={{ top: 4, right: 4, bottom: 0, left: -26 }}>
             <CartesianGrid {...CHART_GRID_PROPS} />
@@ -166,9 +171,10 @@ export function AnalyticsView() {
             <Bar
               dataKey="value"
               name="MB/s"
-              fill={CHART_COLORS.blue}
-              radius={[4, 4, 0, 0]}
-              maxBarSize={28}
+              fill={CHART_COLORS.secondary}
+              fillOpacity={0.75}
+              radius={[3, 3, 0, 0]}
+              maxBarSize={22}
             />
           </BarChart>
         </ResponsiveContainer>

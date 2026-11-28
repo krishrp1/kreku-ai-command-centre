@@ -28,25 +28,25 @@ function TasksWidgetImpl() {
     <WidgetShell
       title="Tasks"
       action={
-        <span className="font-mono text-[10px] text-muted-foreground">
+        <span className="meta-label tabular-nums">
           {tasks.filter((t) => t.done).length}/{tasks.length}
         </span>
       }
     >
-      <ul className="flex h-full flex-col justify-center gap-1.5">
+      <ul className="flex h-full flex-col gap-0.5 overflow-y-auto">
         {tasks.map((task) => (
           <li key={task.id}>
             <button
               type="button"
               onClick={() => toggle(task.id)}
-              className="group flex w-full items-center gap-2.5 rounded-md px-1 py-0.5 text-left hover:bg-white/5"
+              className="group flex min-h-8 w-full items-center gap-2.5 rounded-lg px-1.5 text-left transition-colors hover:bg-white/[0.04]"
             >
               <span
                 className={cn(
                   "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors",
                   task.done
-                    ? "border-kreku bg-kreku/20 text-kreku"
-                    : "border-white/20 text-transparent group-hover:border-kreku/50",
+                    ? "border-paper/70 bg-paper text-ink"
+                    : "border-white/20 text-transparent group-hover:border-white/45",
                 )}
                 aria-hidden
               >
@@ -54,7 +54,7 @@ function TasksWidgetImpl() {
               </span>
               <span
                 className={cn(
-                  "truncate text-xs",
+                  "truncate text-[13px]",
                   task.done ? "text-muted-foreground line-through" : "text-foreground",
                 )}
               >

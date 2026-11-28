@@ -11,10 +11,16 @@ function CoreWidgetImpl() {
     <WidgetShell
       title="Kreku Core"
       action={
-        <span className="font-mono text-[10px] uppercase text-kreku">{status}</span>
+        <span className="meta-label flex items-center gap-1.5">
+          <span
+            aria-hidden
+            className={status === "idle" ? "h-1.5 w-1.5 rounded-full bg-silver/60" : "h-1.5 w-1.5 rounded-full bg-kreku"}
+          />
+          {status}
+        </span>
       }
     >
-      <AiCore className="h-full w-full" bloom={false} />
+      <AiCore className="h-full w-full" />
     </WidgetShell>
   );
 }

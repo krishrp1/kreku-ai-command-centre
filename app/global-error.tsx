@@ -27,7 +27,7 @@ export default function GlobalError({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#05060a",
+          background: "#050505",
           color: "#fff",
           fontFamily: "system-ui, sans-serif",
           textAlign: "center",
@@ -45,9 +45,9 @@ export default function GlobalError({
               marginTop: "1.5rem",
               padding: "0.5rem 1.25rem",
               borderRadius: "0.5rem",
-              border: "1px solid rgba(0,229,255,0.4)",
-              background: "rgba(0,229,255,0.1)",
-              color: "#00e5ff",
+              border: "1px solid rgba(255,255,255,0.2)",
+              background: "#f2f2f2",
+              color: "#050505",
               cursor: "pointer",
             }}
           >
