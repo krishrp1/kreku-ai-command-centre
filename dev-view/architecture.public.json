@@ -1,0 +1,1264 @@
+{
+ "sentinel": "__DEV_VIEW_DATA__",
+ "project": {
+  "name": "Kreku AI Command Centre",
+  "summary": "A sci-fi command-centre dashboard: a glass 3D core, 13 dashboard widgets, an AI assistant, a terminal, command palette and several views. Almost everything runs in the browser on simulated telemetry; the weather and the AI chat are real.",
+  "pattern": {
+   "text": "Client-heavy single-page app on Next.js. One page mounts the shell, which switches views in client state (no URL routes per view) and loads each view and widget on demand with next/dynamic. Two stateless Route Handlers run on the server. No database and no accounts.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/page.tsx",
+     "symbol": "Home"
+    },
+    {
+     "path": "features/shell/view-router.tsx",
+     "symbol": "ViewRouter"
+    },
+    {
+     "path": "app/api/chat/route.ts",
+     "symbol": "POST"
+    }
+   ]
+  },
+  "deploy": {
+   "text": "Vercel. The chat route runs on the Node.js runtime with a 60-second limit. Rate-limit counters live in Upstash Redis when its environment variables are set.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/api/chat/route.ts",
+     "symbol": "maxDuration"
+    },
+    {
+     "path": "lib/rate-limit.ts",
+     "symbol": "createRateLimiter"
+    }
+   ]
+  }
+ },
+ "entryPoints": [
+  {
+   "name": "Root layout",
+   "detail": "Geist fonts and the app providers (TanStack Query client).",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/layout.tsx",
+     "symbol": "RootLayout"
+    },
+    {
+     "path": "providers/app-providers.tsx",
+     "symbol": "AppProviders"
+    }
+   ]
+  },
+  {
+   "name": "The page",
+   "detail": "The only page; renders the command centre.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/page.tsx",
+     "symbol": "Home"
+    }
+   ]
+  },
+  {
+   "name": "Command centre shell",
+   "detail": "Plays the boot sequence, then shows the top bar, sidebar, dock and the active view.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/shell/command-centre.tsx",
+     "symbol": "CommandCentre"
+    },
+    {
+     "path": "features/boot/boot-sequence.tsx",
+     "symbol": "BootSequence"
+    }
+   ]
+  },
+  {
+   "name": "Error boundaries",
+   "detail": "Route error, global error and not-found pages.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/error.tsx",
+     "symbol": "Error"
+    },
+    {
+     "path": "app/global-error.tsx",
+     "symbol": "GlobalError"
+    },
+    {
+     "path": "app/not-found.tsx",
+     "symbol": "NotFound"
+    }
+   ]
+  }
+ ],
+ "folders": [
+  {
+   "path": "app",
+   "responsibility": "Layout, the one page, error pages and the two API routes",
+   "evidence": "verified"
+  },
+  {
+   "path": "features",
+   "responsibility": "One folder per view or system: dashboard and widgets, assistant, terminal, analytics, satellite, mission, files, profile, settings, notifications, command palette, boot, 3D core, shell",
+   "evidence": "verified"
+  },
+  {
+   "path": "store",
+   "responsibility": "Zustand stores for system settings, dashboard layout, metrics and the assistant",
+   "evidence": "verified"
+  },
+  {
+   "path": "hooks",
+   "responsibility": "Weather query, simulated series, clock, sound, media queries, reduced motion",
+   "evidence": "verified"
+  },
+  {
+   "path": "lib",
+   "responsibility": "Rate limiter, client IP, weather codes, audio context, constants",
+   "evidence": "verified"
+  },
+  {
+   "path": "components",
+   "responsibility": "Glass panel, source badge, charts theme, custom cursor, shadcn primitives",
+   "evidence": "verified"
+  }
+ ],
+ "stack": [
+  {
+   "layer": "Framework and language",
+   "items": [
+    {
+     "name": "Next.js (App Router)",
+     "package": "next",
+     "role": "Page shell, Route Handlers, next/dynamic code splitting",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "next.config.ts"
+      }
+     ]
+    },
+    {
+     "name": "React",
+     "package": "react",
+     "role": "UI",
+     "evidence": "verified"
+    },
+    {
+     "name": "TypeScript",
+     "package": "typescript",
+     "role": "Language",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "tsconfig.json"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "State and data",
+   "items": [
+    {
+     "name": "Zustand",
+     "package": "zustand",
+     "role": "Client stores; two persisted to localStorage",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "store/system-store.ts",
+       "symbol": "useSystemStore"
+      }
+     ]
+    },
+    {
+     "name": "TanStack Query",
+     "package": "@tanstack/react-query",
+     "role": "Fetches and caches the weather",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "hooks/use-weather.ts",
+       "symbol": "useWeather"
+      }
+     ]
+    },
+    {
+     "name": "Upstash Redis + Ratelimit",
+     "package": "@upstash/ratelimit",
+     "role": "Per-IP sliding-window limits shared across serverless instances",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/rate-limit.ts",
+       "symbol": "createRateLimiter"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "AI and external APIs",
+   "items": [
+    {
+     "name": "Google Gemini (Google Gen AI SDK)",
+     "package": "@google/genai",
+     "role": "Streams assistant replies from gemini-flash-lite-latest",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/chat/route.ts",
+       "symbol": "POST"
+      }
+     ]
+    },
+    {
+     "name": "ipwho.is",
+     "role": "Turns the visitor's IP into an approximate location (no key)",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/weather/route.ts",
+       "symbol": "geolocateIp"
+      }
+     ]
+    },
+    {
+     "name": "Open-Meteo",
+     "role": "Current weather and 4-day forecast (no key)",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/weather/route.ts",
+       "symbol": "fetchForecast"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "UI and graphics",
+   "items": [
+    {
+     "name": "React Three Fiber + drei",
+     "package": "@react-three/fiber",
+     "role": "The glass 3D core",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/core/ai-core.tsx",
+       "symbol": "AiCore"
+      }
+     ]
+    },
+    {
+     "name": "Framer Motion",
+     "package": "framer-motion",
+     "role": "View and widget transitions",
+     "evidence": "verified"
+    },
+    {
+     "name": "react-grid-layout",
+     "package": "react-grid-layout",
+     "role": "Draggable, resizable dashboard grid",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/dashboard/dashboard-view.tsx",
+       "symbol": "DashboardView"
+      }
+     ]
+    },
+    {
+     "name": "Recharts",
+     "package": "recharts",
+     "role": "Charts in widgets and analytics",
+     "evidence": "verified"
+    },
+    {
+     "name": "Tailwind CSS v4 + shadcn on Radix",
+     "package": "tailwindcss",
+     "role": "Styling and primitives",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/globals.css"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layer": "Tooling",
+   "items": [
+    {
+     "name": "Vitest",
+     "package": "vitest",
+     "role": "Tests for both API routes, client IP and the rate limiter",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "vitest.config.ts"
+      }
+     ]
+    },
+    {
+     "name": "ESLint",
+     "package": "eslint",
+     "role": "Linting",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "eslint.config.mjs"
+      }
+     ]
+    },
+    {
+     "name": "CI",
+     "role": "No CI workflow in the repository; checks run locally.",
+     "evidence": "not_found"
+    },
+    {
+     "name": "Monitoring",
+     "role": "No monitoring service; server errors go to console.error.",
+     "evidence": "not_found"
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Simulated data, labelled",
+   "detail": "Telemetry is generated in the browser. Widgets show a source badge: weather is live, ten widgets are marked simulated, and the 3D core and task list carry no badge.",
+   "tradeoff": "The dashboard always looks alive without real infrastructure, but visitors must be told what is real.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "components/kreku/source-badge.tsx",
+     "symbol": "SourceBadge"
+    },
+    {
+     "path": "hooks/use-simulated-series.ts",
+     "symbol": "useSimulatedSeries"
+    }
+   ]
+  },
+  {
+   "title": "Offline fallback for the assistant",
+   "detail": "Without an API key, on errors, or on a rate limit, the client switches to a scripted offline engine.",
+   "tradeoff": "The demo always answers; offline answers are canned.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/assistant/assistant-engine.ts",
+     "symbol": "sendToAssistant"
+    },
+    {
+     "path": "features/assistant/assistant-offline-engine.ts",
+     "symbol": "streamOffline"
+    }
+   ]
+  },
+  {
+   "title": "Telemetry pinned before it reaches the model",
+   "detail": "The chat route accepts telemetry only if it matches an exact pattern, because it goes into the system instruction.",
+   "tradeoff": "Blocks prompt injection through that field; any other shape becomes \"unavailable\".",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/api/chat/route.ts",
+     "symbol": "TELEMETRY_PATTERN"
+    }
+   ]
+  },
+  {
+   "title": "Redis-backed limits with a memory fallback",
+   "detail": "Upstash when configured; an in-memory limiter otherwise or when Redis errors.",
+   "tradeoff": "Local development needs no setup; production needs the Upstash variables for limits to hold across instances.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/rate-limit.ts",
+     "symbol": "createRateLimiter"
+    }
+   ]
+  },
+  {
+   "title": "Views switch in state, not routes",
+   "detail": "The active view lives in the system store and each view is loaded with next/dynamic.",
+   "tradeoff": "Fast switching and small initial bundle, but views have no URLs to share or bookmark.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/shell/view-router.tsx",
+     "symbol": "ViewRouter"
+    },
+    {
+     "path": "store/system-store.ts",
+     "symbol": "useSystemStore"
+    }
+   ]
+  }
+ ],
+ "hld": {
+  "boundaries": [
+   {
+    "id": "browser",
+    "label": "Browser",
+    "description": "Untrusted. Runs almost the whole app: views, widgets, simulated telemetry, stores.",
+    "evidence": "verified"
+   },
+   {
+    "id": "vercel",
+    "label": "Vercel",
+    "description": "Two stateless Route Handlers holding the Gemini key and Redis credentials.",
+    "evidence": "verified"
+   },
+   {
+    "id": "thirdparty",
+    "label": "Third parties",
+    "description": "Gemini, Upstash Redis, ipwho.is and Open-Meteo.",
+    "evidence": "verified"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "shell",
+    "label": "Shell + views",
+    "kind": "client",
+    "boundary": "browser",
+    "x": 100,
+    "y": 110,
+    "responsibility": "Boot sequence, navigation, command palette, lazily loaded views.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "features/shell/command-centre.tsx",
+      "symbol": "CommandCentre"
+     }
+    ]
+   },
+   {
+    "id": "widgets",
+    "label": "Dashboard widgets",
+    "kind": "client",
+    "boundary": "browser",
+    "x": 100,
+    "y": 260,
+    "responsibility": "13 widgets on a draggable grid, each loaded on demand.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "features/dashboard/widget-registry.tsx",
+      "symbol": "WIDGETS"
+     }
+    ]
+   },
+   {
+    "id": "assistantClient",
+    "label": "Assistant client",
+    "kind": "client",
+    "boundary": "browser",
+    "x": 100,
+    "y": 410,
+    "responsibility": "Sends the conversation, streams the reply, falls back to the offline engine.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "features/assistant/assistant-engine.ts",
+      "symbol": "sendToAssistant"
+     }
+    ]
+   },
+   {
+    "id": "stores",
+    "label": "Zustand stores",
+    "kind": "store",
+    "boundary": "browser",
+    "x": 330,
+    "y": 190,
+    "responsibility": "System settings and layout (persisted), metrics history and chat (memory).",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "store/metrics-store.ts",
+      "symbol": "useMetricsStore"
+     },
+     {
+      "path": "store/dashboard-store.ts",
+      "symbol": "useDashboardStore"
+     }
+    ]
+   },
+   {
+    "id": "localStorage",
+    "label": "localStorage",
+    "kind": "store",
+    "boundary": "browser",
+    "x": 330,
+    "y": 50,
+    "responsibility": "kreku-system and kreku-dashboard keys.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "store/system-store.ts",
+      "symbol": "useSystemStore"
+     }
+    ]
+   },
+   {
+    "id": "weatherRoute",
+    "label": "GET /api/weather",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 560,
+    "y": 260,
+    "responsibility": "Rate limit, per-IP cache, geolocate, forecast, fallback data.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "app/api/weather/route.ts",
+      "symbol": "GET"
+     }
+    ]
+   },
+   {
+    "id": "chatRoute",
+    "label": "POST /api/chat",
+    "kind": "server",
+    "boundary": "vercel",
+    "x": 560,
+    "y": 410,
+    "responsibility": "Rate limit, validate messages and telemetry, stream Gemini output as plain text.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "app/api/chat/route.ts",
+      "symbol": "POST"
+     }
+    ]
+   },
+   {
+    "id": "redis",
+    "label": "Upstash Redis",
+    "kind": "external",
+    "boundary": "thirdparty",
+    "x": 810,
+    "y": 340,
+    "responsibility": "Sliding-window counters per IP for both routes.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "lib/rate-limit.ts",
+      "symbol": "createRateLimiter"
+     }
+    ]
+   },
+   {
+    "id": "gemini",
+    "label": "Gemini API",
+    "kind": "external",
+    "boundary": "thirdparty",
+    "x": 810,
+    "y": 470,
+    "responsibility": "Generates the assistant's replies.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "app/api/chat/route.ts",
+      "symbol": "POST"
+     }
+    ]
+   },
+   {
+    "id": "geo",
+    "label": "ipwho.is + Open-Meteo",
+    "kind": "external",
+    "boundary": "thirdparty",
+    "x": 810,
+    "y": 190,
+    "responsibility": "IP geolocation and weather forecast.",
+    "evidence": "verified",
+    "sourceRefs": [
+     {
+      "path": "app/api/weather/route.ts",
+      "symbol": "geolocateIp"
+     }
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "shell",
+    "to": "stores",
+    "label": "active view, settings, notifications",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "widgets",
+    "to": "stores",
+    "label": "metrics history, layout",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "stores",
+    "to": "localStorage",
+    "label": "persist middleware",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "widgets",
+    "to": "weatherRoute",
+    "label": "TanStack Query fetch",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "assistantClient",
+    "to": "chatRoute",
+    "label": "POST messages + telemetry",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "assistantClient",
+    "to": "stores",
+    "label": "chat transcript, status",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "weatherRoute",
+    "to": "redis",
+    "label": "kreku:weather limit",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "chatRoute",
+    "to": "redis",
+    "label": "kreku:chat limit",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "weatherRoute",
+    "to": "geo",
+    "label": "visitor IP → location → forecast",
+    "relation": "direct",
+    "evidence": "verified"
+   },
+   {
+    "from": "chatRoute",
+    "to": "gemini",
+    "label": "generateContentStream",
+    "relation": "direct",
+    "evidence": "verified"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "id": "boot",
+   "title": "Boot and first render",
+   "summary": "The visitor lands, watches the boot sequence, then sees the dashboard.",
+   "steps": [
+    {
+     "title": "Load the page",
+     "node": "shell",
+     "detail": "The one page renders the command centre; settings and layout rehydrate from localStorage.",
+     "state": "System and dashboard stores rehydrated",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/shell/command-centre.tsx",
+       "symbol": "CommandCentre"
+      }
+     ]
+    },
+    {
+     "title": "Boot sequence",
+     "node": "shell",
+     "detail": "A schematic boot animation runs real browser checks, then completeBoot() switches bootPhase to online.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/boot/boot-sequence.tsx",
+       "symbol": "BootSequence"
+      },
+      {
+       "path": "store/system-store.ts",
+       "symbol": "useSystemStore"
+      }
+     ]
+    },
+    {
+     "title": "Show the dashboard",
+     "node": "widgets",
+     "detail": "The view router loads the dashboard view, which loads each widget on demand.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/shell/view-router.tsx",
+       "symbol": "ViewRouter"
+      },
+      {
+       "path": "features/dashboard/widget-registry.tsx",
+       "symbol": "WIDGETS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chat",
+   "title": "Ask the assistant",
+   "summary": "The message streams back from Gemini, or from the offline engine if the API can't answer.",
+   "steps": [
+    {
+     "title": "Send a message",
+     "node": "assistantClient",
+     "detail": "Adds the user message and an empty assistant message, sets status thinking. Skips the API if it was already found unavailable this session.",
+     "state": "assistant-store: messages, status",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/assistant/assistant-engine.ts",
+       "symbol": "sendToAssistant"
+      }
+     ]
+    },
+    {
+     "title": "POST to /api/chat",
+     "node": "assistantClient",
+     "detail": "Sends the history and the latest telemetry formatted as one line.",
+     "request": "{ messages: [{ role, content }], telemetry?: string }",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/assistant/assistant-api.ts",
+       "symbol": "streamFromApi"
+      }
+     ]
+    },
+    {
+     "title": "Rate limit",
+     "node": "redis",
+     "detail": "5 requests per minute per IP (last X-Forwarded-For hop).",
+     "failure": "429; the client falls back to the offline engine.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "lib/client-ip.ts",
+       "symbol": "getClientIp"
+      },
+      {
+       "path": "lib/rate-limit.ts",
+       "symbol": "createRateLimiter"
+      }
+     ]
+    },
+    {
+     "title": "Validate",
+     "node": "chatRoute",
+     "detail": "Keeps only well-formed user/assistant messages, each cut to 4000 characters; telemetry must match TELEMETRY_PATTERN or becomes \"unavailable\".",
+     "validation": "isValidMessage, TELEMETRY_PATTERN",
+     "failure": "400 when no valid messages remain.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/chat/route.ts",
+       "symbol": "isValidMessage"
+      }
+     ]
+    },
+    {
+     "title": "Stream from Gemini",
+     "node": "gemini",
+     "detail": "Last 20 messages, system instruction with the telemetry line, up to 1024 output tokens; text chunks are streamed as text/plain.",
+     "response": "text/plain stream",
+     "failure": "502 before streaming; mid-stream errors close the stream and are logged server-side only.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/chat/route.ts",
+       "symbol": "POST"
+      }
+     ]
+    },
+    {
+     "title": "Render or fall back",
+     "node": "assistantClient",
+     "detail": "Appends chunks to the message. A JSON response (no key) marks the API unavailable for the session; any failure or empty stream runs the offline engine.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/assistant/assistant-api.ts",
+       "symbol": "streamFromApi"
+      },
+      {
+       "path": "features/assistant/assistant-offline-engine.ts",
+       "symbol": "streamOffline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "title": "Show local weather",
+   "summary": "The weather widget shows real conditions for the visitor's approximate location.",
+   "steps": [
+    {
+     "title": "Query",
+     "node": "widgets",
+     "detail": "useWeather fetches /api/weather with a 10-minute stale time.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "hooks/use-weather.ts",
+       "symbol": "useWeather"
+      }
+     ]
+    },
+    {
+     "title": "Rate limit and cache",
+     "node": "weatherRoute",
+     "detail": "20 requests per minute per IP; cached per IP for 10 minutes (up to 2000 entries, expired ones swept).",
+     "failure": "429 when limited.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/weather/route.ts",
+       "symbol": "GET"
+      }
+     ]
+    },
+    {
+     "title": "Locate and forecast",
+     "node": "geo",
+     "detail": "Private or unknown IPs use a default location; otherwise ipwho.is gives coordinates and Open-Meteo the forecast, each with a 5-second timeout.",
+     "failure": "Falls back to the default location or a fixed forecast instead of erroring.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "app/api/weather/route.ts",
+       "symbol": "geolocateIp"
+      },
+      {
+       "path": "app/api/weather/route.ts",
+       "symbol": "fetchForecast"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "layout",
+   "title": "Rearrange the dashboard",
+   "summary": "Widget positions are saved in the browser.",
+   "steps": [
+    {
+     "title": "Drag or resize",
+     "node": "widgets",
+     "detail": "react-grid-layout reports the new layout; setLayout stores it.",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "features/dashboard/dashboard-view.tsx",
+       "symbol": "DashboardView"
+      }
+     ]
+    },
+    {
+     "title": "Persist",
+     "node": "localStorage",
+     "detail": "Saved under kreku-dashboard (version 2; older saved layouts reset to the default).",
+     "evidence": "verified",
+     "sourceRefs": [
+      {
+       "path": "store/dashboard-store.ts",
+       "symbol": "useDashboardStore"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "apis": [
+  {
+   "id": "chat",
+   "kind": "route-handler",
+   "name": "Assistant chat",
+   "method": "POST",
+   "path": "/api/chat",
+   "auth": "None (public); 5 requests/min per IP",
+   "request": "{ messages: [{ role: \"user\" | \"assistant\", content: string }], telemetry?: string }",
+   "validation": "Message shape, 4000-char cap per message, last 20 kept, telemetry must match TELEMETRY_PATTERN",
+   "response": "text/plain stream, or { offline: true } when no key is configured",
+   "statusCodes": [
+    {
+     "code": "200",
+     "meaning": "Stream, or { offline: true }"
+    },
+    {
+     "code": "400",
+     "meaning": "No valid messages"
+    },
+    {
+     "code": "429",
+     "meaning": "Rate limited"
+    },
+    {
+     "code": "502",
+     "meaning": "Provider request failed"
+    }
+   ],
+   "sideEffects": "Calls Gemini (billable)",
+   "errors": "Provider errors are logged server-side and never returned",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/api/chat/route.ts",
+     "symbol": "POST"
+    }
+   ],
+   "flows": [
+    "chat"
+   ]
+  },
+  {
+   "id": "weather",
+   "kind": "route-handler",
+   "name": "Local weather",
+   "method": "GET",
+   "path": "/api/weather",
+   "auth": "None (public); 20 requests/min per IP",
+   "request": "No parameters; location comes from the caller's IP",
+   "response": "WeatherData { city, country, tempC, condition, category, forecast[] }",
+   "statusCodes": [
+    {
+     "code": "200",
+     "meaning": "Weather (real or fallback)"
+    },
+    {
+     "code": "429",
+     "meaning": "Rate limited"
+    }
+   ],
+   "sideEffects": "Sends the caller's IP to ipwho.is",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/api/weather/route.ts",
+     "symbol": "GET"
+    }
+   ],
+   "flows": [
+    "weather"
+   ]
+  },
+  {
+   "id": "sendToAssistant",
+   "kind": "client-service",
+   "name": "sendToAssistant",
+   "auth": "n/a (browser)",
+   "request": "User input string",
+   "response": "Updates the assistant store as the reply streams",
+   "sideEffects": "Fetches /api/chat; may run the offline engine",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/assistant/assistant-engine.ts",
+     "symbol": "sendToAssistant"
+    }
+   ],
+   "flows": [
+    "chat"
+   ]
+  },
+  {
+   "id": "terminal",
+   "kind": "client-service",
+   "name": "Terminal commands",
+   "auth": "n/a (browser)",
+   "request": "Typed command",
+   "response": "Text output from a fixed command table; nothing is executed on a server",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/terminal/terminal-commands.ts",
+     "symbol": "TERMINAL_COMMANDS"
+    }
+   ]
+  }
+ ],
+ "storage": [
+  {
+   "name": "localStorage: kreku-system",
+   "kind": "Browser storage (Zustand persist, JSON)",
+   "summary": "Persisted settings: accent, sound, reduced motion, high contrast, glass blur. Written on change, read on load.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "store/system-store.ts",
+     "symbol": "useSystemStore"
+    }
+   ]
+  },
+  {
+   "name": "localStorage: kreku-dashboard",
+   "kind": "Browser storage (Zustand persist, JSON, version 2)",
+   "summary": "Dashboard grid layout and a layoutVersion counter; a version mismatch resets to the default layout.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "store/dashboard-store.ts",
+     "symbol": "useDashboardStore"
+    }
+   ]
+  },
+  {
+   "name": "Weather cache",
+   "kind": "Server memory (per instance)",
+   "summary": "Map of IP → weather, 10-minute TTL, swept when over 2000 entries. Lost on cold start.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "app/api/weather/route.ts",
+     "symbol": "cache"
+    }
+   ]
+  },
+  {
+   "name": "Rate-limit counters",
+   "kind": "Upstash Redis (or per-instance memory)",
+   "summary": "Prefixes kreku:chat and kreku:weather; sliding window per IP.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/rate-limit.ts",
+     "symbol": "createRateLimiter"
+    }
+   ]
+  },
+  {
+   "name": "Database",
+   "kind": "None",
+   "summary": "The app has no database.",
+   "evidence": "not_applicable"
+  }
+ ],
+ "modules": [
+  {
+   "name": "View router",
+   "kind": "client component",
+   "responsibility": "Maps the active view to a dynamically imported view component.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/shell/view-router.tsx",
+     "symbol": "ViewRouter"
+    }
+   ],
+   "dependsOn": [
+    "System store"
+   ]
+  },
+  {
+   "name": "Widget registry",
+   "kind": "client module",
+   "responsibility": "Maps widget ids to dynamically imported widgets.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/dashboard/widget-registry.tsx",
+     "symbol": "WIDGETS"
+    }
+   ]
+  },
+  {
+   "name": "System store",
+   "kind": "Zustand store",
+   "responsibility": "Boot phase, active view, settings, panels, notifications.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "store/system-store.ts",
+     "symbol": "useSystemStore"
+    }
+   ]
+  },
+  {
+   "name": "Metrics store",
+   "kind": "Zustand store",
+   "responsibility": "Rolling history of simulated telemetry samples.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "store/metrics-store.ts",
+     "symbol": "useMetricsStore"
+    }
+   ]
+  },
+  {
+   "name": "Assistant",
+   "kind": "client module",
+   "responsibility": "Engine (route to API or offline), API streaming, offline engine, chat UI.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/assistant/assistant-engine.ts",
+     "symbol": "sendToAssistant"
+    },
+    {
+     "path": "features/assistant/assistant-chat.tsx",
+     "symbol": "AssistantChat"
+    }
+   ]
+  },
+  {
+   "name": "3D core",
+   "kind": "client component",
+   "responsibility": "Glass sphere with transmission material; paused when off-screen; lighter on phones.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/core/ai-core.tsx",
+     "symbol": "AiCore"
+    }
+   ]
+  },
+  {
+   "name": "Rate limiter",
+   "kind": "server library",
+   "responsibility": "Upstash sliding window with an in-memory fallback.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "lib/rate-limit.ts",
+     "symbol": "createRateLimiter"
+    }
+   ]
+  },
+  {
+   "name": "Command palette",
+   "kind": "client component",
+   "responsibility": "Keyboard-driven navigation and actions.",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "features/command-palette/command-palette.tsx",
+     "symbol": "CommandPalette"
+    }
+   ]
+  }
+ ],
+ "state": [
+  {
+   "name": "System store",
+   "kind": "Zustand",
+   "scope": "Whole app",
+   "persistence": "Partly persisted to localStorage (settings only)",
+   "keys": [
+    "kreku-system"
+   ],
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "store/system-store.ts",
+     "symbol": "useSystemStore"
+    }
+   ]
+  },
+  {
+   "name": "Dashboard store",
+   "kind": "Zustand",
+   "scope": "Dashboard",
+   "persistence": "localStorage",
+   "keys": [
+    "kreku-dashboard"
+   ],
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "store/dashboard-store.ts",
+     "symbol": "useDashboardStore"
+    }
+   ]
+  },
+  {
+   "name": "Metrics store",
+   "kind": "Zustand",
+   "scope": "Widgets and assistant telemetry",
+   "persistence": "Memory",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "store/metrics-store.ts",
+     "symbol": "useMetricsStore"
+    }
+   ]
+  },
+  {
+   "name": "Assistant store",
+   "kind": "Zustand",
+   "scope": "Assistant panel and view",
+   "persistence": "Memory (cleared on reload)",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "store/assistant-store.ts",
+     "symbol": "useAssistantStore"
+    }
+   ]
+  },
+  {
+   "name": "Weather query",
+   "kind": "TanStack Query",
+   "scope": "Weather widget",
+   "persistence": "Query cache in memory, 10-minute stale time",
+   "evidence": "verified",
+   "sourceRefs": [
+    {
+     "path": "hooks/use-weather.ts",
+     "symbol": "useWeather"
+    }
+   ]
+  }
+ ],
+ "controls": [],
+ "findings": {
+  "existing": [],
+  "limitations": [],
+  "risks": [],
+  "improvements": []
+ },
+ "coverage": {
+  "inspected": [
+   "app/ (layout, page, error pages, both API routes)",
+   "lib/rate-limit.ts, lib/client-ip.ts",
+   "store/ (all four stores)",
+   "features/assistant, features/shell, features/dashboard (registry, view)",
+   "hooks/use-weather.ts",
+   "next.config.ts"
+  ],
+  "notInspected": [
+   "Rendering code of each widget and view",
+   "3D scene internals",
+   "Offline engine response scripts",
+   "components/ui primitives"
+  ]
+ }
+}
