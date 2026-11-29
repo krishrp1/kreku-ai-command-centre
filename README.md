@@ -1,13 +1,13 @@
 # KREKU — AI Command Centre
 
-A futuristic AI operating system interface built as a flagship frontend portfolio project. Original holographic design — no movie assets, no copied UI.
+A personal AI operating system interface in charcoal liquid glass, built as a flagship frontend portfolio project. Original design — no movie assets, no copied UI.
 
 ## Features
 
-- **Boot sequence** — glowing power core, hardware checklist, live progress; skippable with `Esc`
-- **Layered animated background** — stars, drifting particles, grid, nebula glows, rotating rings, mouse-reactive lighting, film grain
-- **3D AI core** (React Three Fiber) — distorted wireframe energy sphere, counter-rotating rings, orbiting satellites, bloom post-processing, pointer parallax, breathing idle
-- **Draggable dashboard** (react-grid-layout v2) — 13 live widgets: CPU/RAM/GPU gauges, network, temperature, AI load, security, live logs, weather, tasks, crypto, music, core; layout persists locally
+- **Boot sequence** — schematic power core, real browser diagnostics, liquid progress bar; skippable with `Esc`
+- **Glass backdrop** — slow silver pools of light for the glass to refract, a faint instrument grid, pointer-following light, film grain; pure CSS
+- **3D AI core** (React Three Fiber) — a distorted glass sphere with a studio light environment, orbit rings and satellites, pointer parallax, breathing idle; pauses when off screen
+- **Draggable dashboard** (react-grid-layout v2) — 13 widgets, each marked live or simulated: CPU/RAM/GPU gauges, network, temperature, AI load, security, live logs, weather, tasks, crypto, music, core; layout persists locally
 - **AI assistant** — floating panel + full view, status states, voice waveform. Streams real replies from Gemini (Google AI Studio) when `GEMINI_API_KEY` is set; otherwise falls back to a built-in telemetry-aware offline engine
 - **Command palette** — `⌘K` / `Ctrl+K`, keyboard-first navigation, theme switching
 - **Terminal** — simulated shell (`help`, `status`, `scan`, `network`, `launch`, …) with history
