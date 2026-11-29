@@ -1,0 +1,28 @@
+{
+ "project": "Kreku AI Command Centre",
+ "srcDirs": [
+  "app",
+  "components",
+  "features",
+  "hooks",
+  "lib",
+  "providers",
+  "store",
+  "types",
+  "utils"
+ ],
+ "appDir": "app",
+ "accent": "#f2f2f2",
+ "toggle": {
+  "side": "left",
+  "offset": 16,
+  "bottom": 16,
+  "mobileBottom": 100
+ },
+ "button": {
+  "bg": "#f2f2f2",
+  "fg": "#0b0b0c",
+  "darkBg": "#f2f2f2",
+  "darkFg": "#0b0b0c"
+ }
+}

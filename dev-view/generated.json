@@ -1,0 +1,1302 @@
+{
+ "sentinel": "__DEV_VIEW_DATA__",
+ "project": "Kreku AI Command Centre",
+ "commit": "18831d4",
+ "generatedAt": "2026-11-29",
+ "dependencies": [
+  {
+   "name": "@google/genai",
+   "declared": "^2.13.0",
+   "version": "2.13.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@react-three/drei",
+   "declared": "^10.7.7",
+   "version": "10.7.7",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@react-three/fiber",
+   "declared": "^9.6.1",
+   "version": "9.6.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@react-three/postprocessing",
+   "declared": "^3.0.4",
+   "version": "3.0.4",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@tanstack/react-query",
+   "declared": "^5.101.4",
+   "version": "5.101.4",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@upstash/ratelimit",
+   "declared": "^2.0.8",
+   "version": "2.0.8",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@upstash/redis",
+   "declared": "^1.38.0",
+   "version": "1.38.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "class-variance-authority",
+   "declared": "^0.7.1",
+   "version": "0.7.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "clsx",
+   "declared": "^2.1.1",
+   "version": "2.1.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "framer-motion",
+   "declared": "^12.42.2",
+   "version": "12.42.2",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "lucide-react",
+   "declared": "^1.26.0",
+   "version": "1.26.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "next",
+   "declared": "16.2.11",
+   "version": "16.2.11",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "radix-ui",
+   "declared": "^1.6.7",
+   "version": "1.6.7",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "react",
+   "declared": "19.2.4",
+   "version": "19.2.4",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "react-dom",
+   "declared": "19.2.4",
+   "version": "19.2.4",
+   "dev": false,
+   "imported": false
+  },
+  {
+   "name": "react-grid-layout",
+   "declared": "^2.2.3",
+   "version": "2.2.3",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "recharts",
+   "declared": "^3.10.0",
+   "version": "3.10.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "shadcn",
+   "declared": "^4.14.1",
+   "version": "4.14.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "tailwind-merge",
+   "declared": "^3.6.0",
+   "version": "3.6.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "three",
+   "declared": "^0.185.1",
+   "version": "0.185.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "tw-animate-css",
+   "declared": "^1.4.0",
+   "version": "1.4.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "zustand",
+   "declared": "^5.0.14",
+   "version": "5.0.14",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@tailwindcss/postcss",
+   "declared": "^4",
+   "version": "4.3.3",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "@types/node",
+   "declared": "^20",
+   "version": "20.19.43",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react",
+   "declared": "^19",
+   "version": "19.2.17",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react-dom",
+   "declared": "^19",
+   "version": "19.2.3",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/three",
+   "declared": "^0.185.1",
+   "version": "0.185.1",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "eslint",
+   "declared": "^9",
+   "version": "9.39.5",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "eslint-config-next",
+   "declared": "16.2.11",
+   "version": "16.2.11",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "tailwindcss",
+   "declared": "^4",
+   "version": "4.3.3",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "typescript",
+   "declared": "^5",
+   "version": "5.9.3",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "vitest",
+   "declared": "^4.1.10",
+   "version": "4.1.10",
+   "dev": true,
+   "imported": true
+  }
+ ],
+ "pythonDependencies": [],
+ "routes": [
+  {
+   "path": "/",
+   "kind": "error",
+   "file": "app/error.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "global-error",
+   "file": "app/global-error.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "layout",
+   "file": "app/layout.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "not-found",
+   "file": "app/not-found.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "page",
+   "file": "app/page.tsx"
+  },
+  {
+   "path": "/api/chat",
+   "kind": "route",
+   "file": "app/api/chat/route.ts",
+   "methods": [
+    "POST"
+   ]
+  },
+  {
+   "path": "/api/weather",
+   "kind": "route",
+   "file": "app/api/weather/route.ts",
+   "methods": [
+    "GET"
+   ]
+  }
+ ],
+ "serverActions": [],
+ "httpRoutes": [],
+ "importGraph": {
+  "nodes": [
+   "app/api/chat/route.ts",
+   "app/api/weather/route.ts",
+   "app/error.tsx",
+   "app/global-error.tsx",
+   "app/layout.tsx",
+   "app/not-found.tsx",
+   "app/page.tsx",
+   "components/charts/chart-theme.tsx",
+   "components/cursor/custom-cursor.tsx",
+   "components/kreku/count-up.tsx",
+   "components/kreku/glass-panel.tsx",
+   "components/kreku/source-badge.tsx",
+   "components/kreku/status-dot.tsx",
+   "components/ui/badge.tsx",
+   "components/ui/button.tsx",
+   "components/ui/dialog.tsx",
+   "components/ui/input.tsx",
+   "components/ui/progress.tsx",
+   "components/ui/scroll-area.tsx",
+   "components/ui/separator.tsx",
+   "components/ui/skeleton.tsx",
+   "components/ui/slider.tsx",
+   "components/ui/switch.tsx",
+   "components/ui/tooltip.tsx",
+   "features/analytics/analytics-view.tsx",
+   "features/assistant/assistant-api.ts",
+   "features/assistant/assistant-chat.tsx",
+   "features/assistant/assistant-engine.ts",
+   "features/assistant/assistant-offline-engine.ts",
+   "features/assistant/assistant-panel.tsx",
+   "features/assistant/assistant-view.tsx",
+   "features/assistant/voice-waveform.tsx",
+   "features/background/layered-background.tsx",
+   "features/boot/boot-sequence.tsx",
+   "features/command-palette/command-palette.tsx",
+   "features/core/ai-core.tsx",
+   "features/dashboard/dashboard-view.tsx",
+   "features/dashboard/widget-registry.tsx",
+   "features/dashboard/widget-shell.tsx",
+   "features/dashboard/widgets/core-widget.tsx",
+   "features/dashboard/widgets/cpu-widget.tsx",
+   "features/dashboard/widgets/crypto-widget.tsx",
+   "features/dashboard/widgets/gauge-widget.tsx",
+   "features/dashboard/widgets/logs-widget.tsx",
+   "features/dashboard/widgets/music-widget.tsx",
+   "features/dashboard/widgets/network-widget.tsx",
+   "features/dashboard/widgets/security-widget.tsx",
+   "features/dashboard/widgets/tasks-widget.tsx",
+   "features/dashboard/widgets/weather-widget.tsx",
+   "features/files/files-view.tsx",
+   "features/layout/dock.tsx",
+   "features/layout/nav-items.ts",
+   "features/layout/sidebar.tsx",
+   "features/layout/top-bar.tsx",
+   "features/mission/mission-view.tsx",
+   "features/mission/radar-sweep.tsx",
+   "features/notifications/notification-centre.tsx",
+   "features/profile/profile-view.tsx",
+   "features/satellite/satellite-view.tsx",
+   "features/settings/settings-view.tsx",
+   "features/shell/command-centre.tsx",
+   "features/shell/view-router.tsx",
+   "features/shell/view-skeleton.tsx",
+   "features/terminal/terminal-commands.ts",
+   "features/terminal/terminal-view.tsx",
+   "hooks/use-clock.ts",
+   "hooks/use-media-query.ts",
+   "hooks/use-motion-safe.ts",
+   "hooks/use-simulated-series.ts",
+   "hooks/use-sound.ts",
+   "hooks/use-weather.ts",
+   "lib/audio-context.ts",
+   "lib/client-ip.ts",
+   "lib/constants.ts",
+   "lib/rate-limit.ts",
+   "lib/utils.ts",
+   "lib/weather-codes.ts",
+   "next-env.d.ts",
+   "providers/app-providers.tsx",
+   "store/assistant-store.ts",
+   "store/dashboard-store.ts",
+   "store/metrics-store.ts",
+   "store/system-store.ts",
+   "types/index.ts",
+   "utils/format.ts"
+  ],
+  "edges": [
+   [
+    "app/api/chat/route.ts",
+    "lib/client-ip.ts"
+   ],
+   [
+    "app/api/chat/route.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "app/api/weather/route.ts",
+    "lib/client-ip.ts"
+   ],
+   [
+    "app/api/weather/route.ts",
+    "lib/rate-limit.ts"
+   ],
+   [
+    "app/api/weather/route.ts",
+    "lib/weather-codes.ts"
+   ],
+   [
+    "app/api/weather/route.ts",
+    "types/index.ts"
+   ],
+   [
+    "app/error.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "app/error.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "app/error.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "app/layout.tsx",
+    "providers/app-providers.tsx"
+   ],
+   [
+    "app/not-found.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "app/not-found.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "app/not-found.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "app/page.tsx",
+    "features/shell/command-centre.tsx"
+   ],
+   [
+    "components/cursor/custom-cursor.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "components/kreku/count-up.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "components/kreku/glass-panel.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/kreku/source-badge.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/kreku/status-dot.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/badge.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/button.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/dialog.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/dialog.tsx",
+    "components/ui/button.tsx"
+   ],
+   [
+    "components/ui/input.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/progress.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/scroll-area.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/separator.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/skeleton.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/slider.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/switch.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "components/ui/tooltip.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/analytics/analytics-view.tsx",
+    "components/charts/chart-theme.tsx"
+   ],
+   [
+    "features/analytics/analytics-view.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/analytics/analytics-view.tsx",
+    "components/kreku/source-badge.tsx"
+   ],
+   [
+    "features/analytics/analytics-view.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/analytics/analytics-view.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/analytics/analytics-view.tsx",
+    "utils/format.ts"
+   ],
+   [
+    "features/assistant/assistant-api.ts",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/assistant/assistant-api.ts",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/assistant/assistant-api.ts",
+    "types/index.ts"
+   ],
+   [
+    "features/assistant/assistant-chat.tsx",
+    "features/assistant/assistant-engine.ts"
+   ],
+   [
+    "features/assistant/assistant-chat.tsx",
+    "features/assistant/voice-waveform.tsx"
+   ],
+   [
+    "features/assistant/assistant-chat.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/assistant/assistant-chat.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/assistant/assistant-chat.tsx",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/assistant/assistant-chat.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/assistant/assistant-engine.ts",
+    "features/assistant/assistant-api.ts"
+   ],
+   [
+    "features/assistant/assistant-engine.ts",
+    "features/assistant/assistant-offline-engine.ts"
+   ],
+   [
+    "features/assistant/assistant-engine.ts",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/assistant/assistant-offline-engine.ts",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/assistant/assistant-offline-engine.ts",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/assistant/assistant-offline-engine.ts",
+    "types/index.ts"
+   ],
+   [
+    "features/assistant/assistant-panel.tsx",
+    "features/assistant/assistant-chat.tsx"
+   ],
+   [
+    "features/assistant/assistant-panel.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/assistant/assistant-panel.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/assistant/assistant-panel.tsx",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/assistant/assistant-panel.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/assistant/assistant-view.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/assistant/assistant-view.tsx",
+    "features/assistant/assistant-chat.tsx"
+   ],
+   [
+    "features/assistant/assistant-view.tsx",
+    "features/core/ai-core.tsx"
+   ],
+   [
+    "features/assistant/assistant-view.tsx",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/assistant/voice-waveform.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/assistant/voice-waveform.tsx",
+    "types/index.ts"
+   ],
+   [
+    "features/assistant/voice-waveform.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/background/layered-background.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/boot/boot-sequence.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/boot/boot-sequence.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/boot/boot-sequence.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/boot/boot-sequence.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/command-palette/command-palette.tsx",
+    "features/layout/nav-items.ts"
+   ],
+   [
+    "features/command-palette/command-palette.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/command-palette/command-palette.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/command-palette/command-palette.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/command-palette/command-palette.tsx",
+    "types/index.ts"
+   ],
+   [
+    "features/command-palette/command-palette.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/core/ai-core.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/core/ai-core.tsx",
+    "hooks/use-media-query.ts"
+   ],
+   [
+    "features/core/ai-core.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/core/ai-core.tsx",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/core/ai-core.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/dashboard/dashboard-view.tsx",
+    "features/dashboard/widget-registry.tsx"
+   ],
+   [
+    "features/dashboard/dashboard-view.tsx",
+    "hooks/use-media-query.ts"
+   ],
+   [
+    "features/dashboard/dashboard-view.tsx",
+    "store/dashboard-store.ts"
+   ],
+   [
+    "features/dashboard/dashboard-view.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "store/dashboard-store.ts"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/core-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/cpu-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/crypto-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/gauge-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/logs-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/music-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/network-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/security-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/tasks-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-registry.tsx",
+    "features/dashboard/widgets/weather-widget.tsx"
+   ],
+   [
+    "features/dashboard/widget-shell.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/dashboard/widget-shell.tsx",
+    "components/kreku/source-badge.tsx"
+   ],
+   [
+    "features/dashboard/widget-shell.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/dashboard/widgets/core-widget.tsx",
+    "features/core/ai-core.tsx"
+   ],
+   [
+    "features/dashboard/widgets/core-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/core-widget.tsx",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/dashboard/widgets/cpu-widget.tsx",
+    "components/charts/chart-theme.tsx"
+   ],
+   [
+    "features/dashboard/widgets/cpu-widget.tsx",
+    "components/kreku/count-up.tsx"
+   ],
+   [
+    "features/dashboard/widgets/cpu-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/cpu-widget.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/dashboard/widgets/cpu-widget.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/dashboard/widgets/cpu-widget.tsx",
+    "utils/format.ts"
+   ],
+   [
+    "features/dashboard/widgets/crypto-widget.tsx",
+    "components/charts/chart-theme.tsx"
+   ],
+   [
+    "features/dashboard/widgets/crypto-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/crypto-widget.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/dashboard/widgets/crypto-widget.tsx",
+    "hooks/use-simulated-series.ts"
+   ],
+   [
+    "features/dashboard/widgets/crypto-widget.tsx",
+    "utils/format.ts"
+   ],
+   [
+    "features/dashboard/widgets/crypto-widget.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/dashboard/widgets/gauge-widget.tsx",
+    "components/kreku/count-up.tsx"
+   ],
+   [
+    "features/dashboard/widgets/gauge-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/gauge-widget.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/dashboard/widgets/gauge-widget.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/dashboard/widgets/gauge-widget.tsx",
+    "types/index.ts"
+   ],
+   [
+    "features/dashboard/widgets/logs-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/logs-widget.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/dashboard/widgets/logs-widget.tsx",
+    "utils/format.ts"
+   ],
+   [
+    "features/dashboard/widgets/music-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/music-widget.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/dashboard/widgets/music-widget.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/dashboard/widgets/network-widget.tsx",
+    "components/charts/chart-theme.tsx"
+   ],
+   [
+    "features/dashboard/widgets/network-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/network-widget.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/dashboard/widgets/network-widget.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/dashboard/widgets/network-widget.tsx",
+    "utils/format.ts"
+   ],
+   [
+    "features/dashboard/widgets/security-widget.tsx",
+    "components/kreku/status-dot.tsx"
+   ],
+   [
+    "features/dashboard/widgets/security-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/tasks-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/tasks-widget.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/dashboard/widgets/tasks-widget.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/dashboard/widgets/weather-widget.tsx",
+    "features/dashboard/widget-shell.tsx"
+   ],
+   [
+    "features/dashboard/widgets/weather-widget.tsx",
+    "components/ui/skeleton.tsx"
+   ],
+   [
+    "features/dashboard/widgets/weather-widget.tsx",
+    "hooks/use-weather.ts"
+   ],
+   [
+    "features/dashboard/widgets/weather-widget.tsx",
+    "lib/weather-codes.ts"
+   ],
+   [
+    "features/files/files-view.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/layout/dock.tsx",
+    "components/ui/tooltip.tsx"
+   ],
+   [
+    "features/layout/dock.tsx",
+    "features/layout/nav-items.ts"
+   ],
+   [
+    "features/layout/dock.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/layout/dock.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/layout/dock.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/layout/dock.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/layout/nav-items.ts",
+    "types/index.ts"
+   ],
+   [
+    "features/layout/sidebar.tsx",
+    "features/layout/nav-items.ts"
+   ],
+   [
+    "features/layout/sidebar.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/layout/sidebar.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/layout/sidebar.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/layout/sidebar.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "hooks/use-clock.ts"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "hooks/use-weather.ts"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "store/assistant-store.ts"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "components/kreku/status-dot.tsx"
+   ],
+   [
+    "features/layout/top-bar.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/mission/mission-view.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/mission/mission-view.tsx",
+    "components/kreku/source-badge.tsx"
+   ],
+   [
+    "features/mission/mission-view.tsx",
+    "components/kreku/status-dot.tsx"
+   ],
+   [
+    "features/mission/mission-view.tsx",
+    "features/core/ai-core.tsx"
+   ],
+   [
+    "features/mission/mission-view.tsx",
+    "features/mission/radar-sweep.tsx"
+   ],
+   [
+    "features/mission/mission-view.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/mission/mission-view.tsx",
+    "utils/format.ts"
+   ],
+   [
+    "features/mission/radar-sweep.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/notifications/notification-centre.tsx",
+    "components/kreku/status-dot.tsx"
+   ],
+   [
+    "features/notifications/notification-centre.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/notifications/notification-centre.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/notifications/notification-centre.tsx",
+    "utils/format.ts"
+   ],
+   [
+    "features/notifications/notification-centre.tsx",
+    "types/index.ts"
+   ],
+   [
+    "features/profile/profile-view.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/profile/profile-view.tsx",
+    "components/kreku/status-dot.tsx"
+   ],
+   [
+    "features/satellite/satellite-view.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/satellite/satellite-view.tsx",
+    "components/kreku/source-badge.tsx"
+   ],
+   [
+    "features/satellite/satellite-view.tsx",
+    "components/kreku/status-dot.tsx"
+   ],
+   [
+    "features/satellite/satellite-view.tsx",
+    "hooks/use-motion-safe.ts"
+   ],
+   [
+    "features/settings/settings-view.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/settings/settings-view.tsx",
+    "components/ui/slider.tsx"
+   ],
+   [
+    "features/settings/settings-view.tsx",
+    "components/ui/switch.tsx"
+   ],
+   [
+    "features/settings/settings-view.tsx",
+    "lib/constants.ts"
+   ],
+   [
+    "features/settings/settings-view.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/settings/settings-view.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/settings/settings-view.tsx",
+    "types/index.ts"
+   ],
+   [
+    "features/settings/settings-view.tsx",
+    "lib/utils.ts"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/boot/boot-sequence.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/background/layered-background.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/layout/top-bar.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/layout/sidebar.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/layout/dock.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/shell/view-router.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "components/cursor/custom-cursor.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/assistant/assistant-panel.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/command-palette/command-palette.tsx"
+   ],
+   [
+    "features/shell/command-centre.tsx",
+    "features/notifications/notification-centre.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/shell/view-skeleton.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "types/index.ts"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/dashboard/dashboard-view.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/mission/mission-view.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/analytics/analytics-view.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/assistant/assistant-view.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/satellite/satellite-view.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/files/files-view.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/terminal/terminal-view.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/settings/settings-view.tsx"
+   ],
+   [
+    "features/shell/view-router.tsx",
+    "features/profile/profile-view.tsx"
+   ],
+   [
+    "features/shell/view-skeleton.tsx",
+    "components/ui/skeleton.tsx"
+   ],
+   [
+    "features/terminal/terminal-commands.ts",
+    "lib/constants.ts"
+   ],
+   [
+    "features/terminal/terminal-commands.ts",
+    "types/index.ts"
+   ],
+   [
+    "features/terminal/terminal-view.tsx",
+    "components/kreku/glass-panel.tsx"
+   ],
+   [
+    "features/terminal/terminal-view.tsx",
+    "features/terminal/terminal-commands.ts"
+   ],
+   [
+    "features/terminal/terminal-view.tsx",
+    "hooks/use-sound.ts"
+   ],
+   [
+    "features/terminal/terminal-view.tsx",
+    "hooks/use-weather.ts"
+   ],
+   [
+    "features/terminal/terminal-view.tsx",
+    "store/metrics-store.ts"
+   ],
+   [
+    "features/terminal/terminal-view.tsx",
+    "types/index.ts"
+   ],
+   [
+    "hooks/use-motion-safe.ts",
+    "hooks/use-media-query.ts"
+   ],
+   [
+    "hooks/use-motion-safe.ts",
+    "store/system-store.ts"
+   ],
+   [
+    "hooks/use-sound.ts",
+    "lib/audio-context.ts"
+   ],
+   [
+    "hooks/use-sound.ts",
+    "store/system-store.ts"
+   ],
+   [
+    "hooks/use-weather.ts",
+    "types/index.ts"
+   ],
+   [
+    "lib/constants.ts",
+    "types/index.ts"
+   ],
+   [
+    "providers/app-providers.tsx",
+    "components/ui/tooltip.tsx"
+   ],
+   [
+    "providers/app-providers.tsx",
+    "store/system-store.ts"
+   ],
+   [
+    "store/assistant-store.ts",
+    "types/index.ts"
+   ],
+   [
+    "store/metrics-store.ts",
+    "lib/constants.ts"
+   ],
+   [
+    "store/metrics-store.ts",
+    "types/index.ts"
+   ],
+   [
+    "store/system-store.ts",
+    "types/index.ts"
+   ],
+   [
+    "types/index.ts",
+    "lib/weather-codes.ts"
+   ]
+  ]
+ },
+ "database": null
+}

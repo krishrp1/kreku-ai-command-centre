@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "dev-view:generate": "node scripts/dev-view/generate.mjs",
+    "dev-view:check": "node scripts/dev-view/check.mjs",
+    "dev-view:check-prod": "node scripts/dev-view/check-prod.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.13.0",

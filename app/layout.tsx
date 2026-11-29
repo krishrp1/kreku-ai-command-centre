@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/providers/app-providers";
+import { DevViewMount } from "@/dev-view/mount";
 
 // One modern sans for UI and numerals, one mono for telemetry and labels.
 const geist = Geist({
@@ -40,6 +41,7 @@ export default function RootLayout({
     >
       <body className="h-full">
         <AppProviders>{children}</AppProviders>
+        <DevViewMount />
       </body>
     </html>
   );

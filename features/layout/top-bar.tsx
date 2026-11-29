@@ -17,6 +17,7 @@ import { useSystemStore } from "@/store/system-store";
 import { useAssistantStore } from "@/store/assistant-store";
 import { StatusDot } from "@/components/kreku/status-dot";
 import { cn } from "@/lib/utils";
+import { DevViewButton } from "@/dev-view/header-button";
 
 const timeFormat = new Intl.DateTimeFormat("en-GB", {
   hour: "2-digit",
@@ -106,6 +107,8 @@ export function TopBar() {
         <BatteryFull className="h-4 w-4" strokeWidth={1.5} aria-hidden />
         <span className="font-mono text-xs tabular-nums">{Math.round(metrics.power)}%</span>
       </div>
+
+      <DevViewButton />
 
       <button
         type="button"
